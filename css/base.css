@@ -73,46 +73,70 @@ section { position:relative; isolation:isolate }
 .skip,.trap { position:absolute; left:-10000px; top:0 }
 .skip:focus { left:12px; top:12px; background:var(--bg); padding:14px; z-index:12 }
 
-/* Навигация не заслоняет видео */
-header { position:fixed; inset:0 0 auto; z-index:10; background:linear-gradient(to bottom,rgb(7 8 10 / .9),transparent) }
-header.scrolled,header.open { background:rgb(8 9 10 / .96) }
-.head, .brand, .phone, .counter, nav, footer { display:flex; align-items:center }
-.head { height:var(--bar); border-bottom:1px solid var(--rule); gap:12px }
+/* Панель плавает над кадром. Пустое пространство по краям пропускает нажатия. */
+header { position:fixed; z-index:10; inset:0 0 auto; padding-top:var(--lift,10px); pointer-events:none; --rim:rgb(255 255 255 / .15); --glass:linear-gradient(180deg,#222326f7,#0d0e10f7 82%) }
+.head, .brand, .phone, footer { display:flex; align-items:center }
+.head,.open nav { background:var(--glass); border:1px solid var(--rim); box-shadow:inset 0 1px 0 #ffffff17,0 6px 21px #0003; pointer-events:auto }
+.head { height:calc(var(--bar) - var(--lift,10px)); width:min(calc(100% - 24px),1220px); gap:4px; padding:5px 7px 5px 15px; border-radius:100px; transition:box-shadow .3s }
+.scrolled .head { box-shadow:inset 0 1px 0 #ffffff17,0 8px 26px #0004 }
 .brand { color:var(--white); gap:8px; min-height:44px; font:850 16px/1 unbounded,sans-serif; letter-spacing:-.055em }
 .mark { background:var(--yellow); width:34px; aspect-ratio:52/32; mask:var(--logo) center/contain no-repeat }
-.counter { font:500 14px var(--display); font-variant-numeric:tabular-nums; color:var(--gray); gap:6px; white-space:nowrap }
-.counter b { font-weight:500; color:var(--white) }
-.counter span { color:var(--yellow) }
-.phone { gap:10px; font-weight:580; letter-spacing:-.012em; color:var(--white); white-space:nowrap; min-height:44px }
-.phone .icon { color:var(--yellow); width:19px }
-.head .phone { margin-left:auto; min-width:36px; justify-content:center }
-.head .phone span, nav { display:none }
-.menu { display:grid; place-items:center; width:44px; height:44px; margin-right:-9px; color:var(--white) }
-.open nav { position:absolute; display:grid; inset:100% calc(0px - var(--gutter)) auto; padding:12px var(--gutter) 32px; background:var(--bg); box-shadow:0 30px 60px #0009 }
-nav a { font-size:17px; padding:14px 0; border-bottom:1px solid var(--rule); color:var(--white); font-weight:490; position:relative }
-nav a[aria-current] { color:var(--yellow) }
+.head .brand { font-size:clamp(12px,3.55vw,16px); gap:6px; margin-right:auto }
+.head .mark { width:clamp(23px,7vw,34px) }
+.counter { position:absolute; overflow:hidden; width:1px; height:1px; clip-path:inset(100%) }
+.phone { gap:8px; font-weight:550; letter-spacing:-.012em; color:var(--white); white-space:nowrap; min-height:44px }
+.phone .icon { color:var(--yellow); width:18px }
+.head .phone { min-width:38px; justify-content:center }
+.head .phone span,nav { display:none }
+.head-book { display:grid; place-items:center; flex:none; height:100%; min-width:92px; padding:0 14px; border-radius:100px; color:var(--bg); background:linear-gradient(white,#e7e7e9); font-size:13px; font-weight:580; letter-spacing:-.025em; box-shadow:0 2px 6px #0006; transition:box-shadow .32s var(--ease), transform .2s }
+.head-book[aria-current] { box-shadow:inset 0 0 0 36px var(--yellow) }
+.head-book:active { transform:scale(.97) }
+.menu { display:grid; flex:none; place-items:center; width:38px; height:100%; color:var(--white) }
+.menu .icon { width:20px }
+.open nav { background:linear-gradient(180deg,#222326,#101113); position:absolute; display:grid; inset:calc(100% + 7px) 0 auto; padding:10px; border-radius:26px; max-height:calc(100svh - var(--bar) - 24px); overflow-y:auto; animation:menu-in .26s var(--ease) }
+@keyframes menu-in { from { opacity:0; transform:translateY(-6px) scale(.99) } }
+nav a { font-size:16px; height:48px; display:flex; align-items:center; gap:8px; padding:0 16px; color:var(--text); font-weight:485; letter-spacing:-.025em; white-space:nowrap }
+nav a[aria-current],nav a:focus-visible { color:var(--white) }
+.open nav a[aria-current] { background:#ffffff12; border-radius:20px }
+nav small { font:700 11px/1.12 var(--display); padding:3px 6px; border-radius:15px; color:var(--yellow); background:#ffdc3814; border:1px solid #ffdc3838 }
+.nav-glide { display:none }
+@media(max-width:355px) {
+  .head { padding-left:10px; gap:0; width:calc(100% - 14px) }
+  .head-book { padding-inline:10px; min-width:0 }
+  .head .phone,.menu { width:35px; min-width:35px }
+}
 @media(min-width:640px) {
+  :root { --bar:82px }
+  header { --lift:14px }
+  .head { padding:8px 14px 8px 24px; width:min(calc(100% - 64px),1220px); gap:18px }
   .head .phone span { display:block }
-  .head { gap:26px }
+  .head-book { font-size:16px; padding-inline:22px }
   .brand { font-size:20px; gap:11px }
   .mark { width:44px }
-  .counter { font-size:16px; gap:9px }
-  :root { --bar:82px }
 }
 @media(min-width:1050px) {
-  :root { --bar:clamp(74px,9vh,94px) }
-  .menu,.mobile-link { display:none }
-  .head { gap:clamp(24px,3vw,60px) }
-  nav { display:flex; gap:clamp(22px,2.6vw,48px); margin-left:auto }
-  nav a { border:0; font-size:clamp(14px,1.12vw,18px) }
-  .head .phone { font-size:clamp(15px,1.25vw,21px) }
-  .counter { border-left:1px solid var(--rule); padding-left:clamp(20px,2.6vw,52px) }
+  :root { --bar:88px }
+  header { --lift:18px }
+  .menu { display:none }
+  .head { gap:clamp(12px,1.35vw,22px); padding:8px 9px 8px 25px; width:min(94%,1220px) }
+  .head .brand { margin:0; font-size:clamp(15px,1.32vw,18px); gap:8px }
+  nav { display:flex; position:relative; isolation:isolate; height:100%; margin-inline:auto }
+  nav a { height:100%; font-size:clamp(14px,1.17vw,17px); padding:0 clamp(12px,1.24vw,22px); color:#b6b6bd }
+  .nav-glide { display:block; pointer-events:none; position:absolute; z-index:-1; inset:0 auto 0 0; border-radius:50px; border:1px solid #ffffff0f; opacity:0; background:linear-gradient(#363639,#171719); box-shadow:inset 0 1px 0 #ffffff12,0 2px 5px #0006; transition:transform .35s var(--ease),width .35s var(--ease),opacity .16s }
+  .head .phone { font-size:clamp(14px,1.1vw,17px); position:relative; padding-left:clamp(14px,1.8vw,32px) }
+  .head .phone:before { content:""; position:absolute; left:0; height:23px; width:1px; background:var(--rim) }
+  .head-book { font-size:clamp(15px,1.16vw,17px); padding-inline:clamp(20px,2vw,34px) }
 }
-nav a::after { position:absolute; content:""; bottom:4px; left:0; width:100%; height:2px; background:var(--yellow); transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease) }
-.open nav { max-height:calc(100svh - var(--bar)); overflow-y:auto }
+@media(max-height:550px) and (min-width:560px) {
+  header { --lift:4px }
+  .head { padding-block:4px; gap:10px }
+  .head-book { font-size:14px }
+}
+@media(max-width:559px) and (max-height:740px) { header { --lift:6px } }
 @media(hover:hover) and (pointer:fine) {
-  nav a:hover,.phone:hover,footer button:hover,.filmbar a:hover { color:var(--yellow) }
-  nav a:hover:after { transform:scaleX(1) }
+  .phone:hover,footer button:hover,.filmbar a:hover { color:var(--yellow) }
+  nav a:hover { color:var(--white) }
+  .head-book:hover { box-shadow:inset 0 0 0 36px var(--yellow),0 0 20px #ffdc381c }
   .round:hover { color:var(--bg); border-color:var(--yellow); background:var(--yellow) }
   .cta:hover::before { transform:translateY(-8%) scale(1.3) }
   .cta:hover .icon { transform:translateX(4px) }

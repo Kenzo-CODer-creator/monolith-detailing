@@ -25,8 +25,9 @@
     if (lines[0].textContent !== services[id].heading[0]) {
       lines.forEach((line,i) => line.textContent = services[id].heading[i]);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.gsap?.fromTo([...lines, $('#promise')], {y:12,opacity:.35},
-          {y:0, opacity:1, duration:.42, stagger:.04, ease:'power3.out', overwrite:true});
+        window.gsap?.fromTo(lines, {yPercent:60,opacity:.15},
+          {yPercent:0, opacity:1, duration:.44, stagger:.055, ease:'power3.out', overwrite:true});
+        window.gsap?.fromTo($('#promise'), {opacity:.25},{opacity:1, duration:.38, overwrite:true});
       }
     }
     const updatePrice = (node,value) => {
@@ -73,11 +74,12 @@
   }
   function showQuick() {
     const id = service.value;
-    $('#quick .total span').textContent = title(id);
+    $('#quick .total span').textContent = title(id) + ' · ' + heroClass.selectedOptions[0].textContent;
     $('#quick output').textContent = money(price(id));
-    $('#quick .summary').textContent = heroClass.selectedOptions[0].textContent + '. ' + services[id].copy;
+    $('#quick .summary').textContent = services[id].copy;
     clear(quick.querySelector('form'));
     quick.showModal();
+    quick.scrollTop = 0;
   }
   $('#calculate').addEventListener('click', showQuick);
   for (const button of all('[data-package]')) {

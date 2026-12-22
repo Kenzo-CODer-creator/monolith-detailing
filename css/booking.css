@@ -54,8 +54,28 @@ blockquote p { color:#17191c; padding:9px 10px 7px; font:400 16px/1.3 "Segoe UI"
 blockquote b { display:block; color:#1375ab; font-size:15px; margin-bottom:3px }
 blockquote time { float:right; color:#6d767e; font-size:12px; margin:5px 0 0 10px }
 .testimonials small,form>small { display:block; font-size:13px; margin-top:10px; color:var(--ash); text-align:center }
-#detailed { min-width:0 }
-#detailed .key,.field :is(input,textarea) { border-radius:14px; background:white; border:1px solid transparent; width:100%; transition:border-color .2s, background-color .2s }
+/* На светлом листе сначала выбирают услуги, затем оставляют контакт. */
+.reviews h2 > span { display:inline-block }
+#detailed { min-width:0; border-radius:28px; padding:clamp(20px,2.4vw,42px); background:#fff; box-shadow:0 12px 45px #2224200a,0 1px 3px #22242014 }
+#detailed .total { border-top:1px solid var(--line); margin-top:23px }
+#detailed .key,.field :is(input,textarea) { box-shadow:0 1px 0 #fff; background:#f2f3f3 }
+#detailed .total output, #quick output { letter-spacing:-.04em }
+#detailed .choice { padding-inline:10px; margin-inline:-10px; border-bottom:0; min-height:46px; border-radius:12px; position:relative }
+.choice:has(:checked) { background:#f2f3f3 }
+.choice:has(:checked) span { color:var(--ink) }
+.choice span { color:var(--ash); font-weight:550; letter-spacing:-.018em }
+.choice input:checked { animation:check-in .29s var(--ease) }
+@keyframes check-in { from { transform:scale(.76) } 60% { transform:scale(1.09) } }
+@media(max-width:599px) {
+  #detailed { margin-inline:-11px; padding:18px 15px; border-radius:22px }
+  .choice { gap:8px }
+}
+@media(min-width:910px) {
+  .final .reviews { padding-top:18px }
+  #booking .final { gap:6vw; grid-template-columns:1fr 1.12fr }
+}
+
+#detailed .key,.field :is(input,textarea) { border-radius:14px; background:#f2f3f3; border:1px solid transparent; width:100%; transition:border-color .2s, background-color .2s }
 #detailed .key { padding:0 18px 24px; min-height:70px }
 #detailed .key select { padding-left:18px; padding-right:42px; font-size:17px }
 #detailed .key .icon { right:18px }
@@ -108,7 +128,7 @@ footer button { order:4 }
   .chat { padding:12px }
 }
 @media(hover:hover) and (pointer:fine) {
-  .choice:hover { padding-inline:8px; background:#fff }
+  #detailed .choice:hover { background:#fff5be; padding-left:14px }
   .field :is(input,textarea):hover,#detailed .key:hover { border-color:var(--ash) }
   #booking .cta:hover,dialog .cta:hover { color:var(--bg) }
   :is(.legal button,.copy,.extras,footer button,footer .phone):hover { color:var(--ink); text-decoration-color:var(--ink); background:var(--yellow) }
@@ -123,19 +143,59 @@ dialog[open] { animation:open .35s var(--ease) }
 .close { position:absolute; top:14px; right:14px; background:#dededa; border-color:transparent }
 dialog h3 { font-size:clamp(24px,2.45vw,36px); padding-right:40px; margin-bottom:18px; overflow-wrap:anywhere }
 dialog p:not(.error) { margin:12px 0; color:var(--ash); line-height:1.45 }
-dialog .total { border-top:1px solid var(--line); padding:18px 0 0; font-size:18px }
-dialog .total output { font-size:26px }
+
+
 dialog .summary,dialog .status { font-size:15px }
-dialog .summary:not(.error) { margin-bottom:2px }
+
 dialog .consent { margin-top:15px }
 dialog .draft:not(.error) { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); background:white; padding:18px; border-radius:15px }
 dialog .phone .icon { color:var(--ink) }
 @media(max-width:450px) {
   dialog h3 { margin-top:2px }
-  dialog .total { font-size:16px }
-  dialog .total output { font-size:21px }
   dialog .field { margin-top:12px }
   dialog .field input { padding:12px }
   .legal { gap:0 12px }
   .legal button { font-size:12px }
+}
+/* В короткой форме смета видна сразу над полями. */
+#quick { background:white; padding:clamp(19px,3vw,30px); --close-bg:#ededee }
+#quick-title { font-size:clamp(25px,2.2vw,34px); letter-spacing:-.045em; margin:4px 0 20px }
+#quick .close { background:var(--close-bg); width:40px; height:40px; top:clamp(15px,2.1vw,30px); right:clamp(15px,2.1vw,30px) }
+#quick .close .icon { width:19px }
+.offer { color:white; background:radial-gradient(ellipse at 86% 0%,#353639 0%,transparent 63%),linear-gradient(115deg,#1d1e20,#0c0d0e); position:relative; isolation:isolate; overflow:hidden; padding:20px 22px; border-radius:19px; box-shadow:inset 0 1px 1px #ffffff42 }
+.offer::before { content:""; position:absolute; z-index:-1; top:-11px; left:49%; width:55%; aspect-ratio:16/9; background:url('../assets/studio.webp') center/cover no-repeat; mask-image:radial-gradient(ellipse 63% 46% at 63% 52%,black 46%,transparent 100%) }
+#quick .total { display:block; padding:0; color:white }
+#quick .total span { display:block; color:#e4e4e6; font-size:14px; letter-spacing:-.01em; font-weight:490 }
+#quick .total output { display:block; font-size:clamp(27px,7vw,37px); margin-top:8px; color:white }
+#quick .summary { color:#dddfe3; font-size:14px; max-width:44ch; margin:22px 0 0; line-height:1.35 }
+#quick .extras { margin:6px 0 1px; min-height:34px; font-size:14px; gap:7px; color:var(--ash); text-decoration:none; border-radius:6px }
+.extras .icon { width:17px; transform:rotate(-40deg) }
+#quick .field { margin-top:11px }
+#quick .field input { padding:12px 14px }
+#quick[open] :is(.offer,.field,button[type=submit]) { animation:form-in .38s var(--ease) both }
+#quick[open] .field { animation-delay:.045s }
+#quick[open] .field+.field { animation-delay:.08s }
+#quick[open] button[type=submit] { animation-delay:.11s }
+@keyframes form-in { from { opacity:.15; transform:translateY(7px) } }
+@media(hover:hover) and (pointer:fine) {
+  #quick .extras:hover { color:var(--ink); background:transparent; text-decoration:underline }
+  #quick .close:hover { background:var(--yellow); transform:rotate(8deg) }
+}
+@media(max-width:480px) {
+  .offer { padding:16px 15px }
+  .offer:before { top:0; left:52%; width:54% }
+  #quick .total span { font-size:12px }
+  #quick .summary { font-size:13px; margin-top:16px }
+  #quick .extras { font-size:13px }
+  #quick .field input { padding-inline:11px }
+  #quick .legal { margin-bottom:10px }
+}
+@media(max-height:700px) {
+  #quick { padding-block:16px }
+  #quick .close { top:11px }
+  #quick-title { margin-bottom:14px; font-size:24px }
+  .offer { padding-block:14px }
+  #quick .summary { margin-top:10px }
+  #quick .field { margin-top:6px }
+  #quick .consent { margin-top:10px }
 }

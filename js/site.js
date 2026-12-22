@@ -66,17 +66,57 @@
     if (location.hash) requestAnimationFrame(() => go(location.hash.slice(1), false));
   });
 
+  // Подсветка следует за мышью или клавиатурой и возвращается к текущему разделу.
+  const nav = $('#nav');
+  const glide = $('.nav-glide');
+  let hovered = null;
   let active;
+  function placeGlide() {
+    const focused = nav.querySelector('a:focus-visible');
+    const link = hovered || focused || nav.querySelector('a[aria-current]');
+    if (!link || !link.offsetWidth) {
+      glide.style.opacity = '0';
+      return;
+    }
+    const first = glide.style.opacity !== '1';
+    if (first) glide.style.transitionProperty = 'opacity';
+    glide.style.width = link.offsetWidth + 'px';
+    glide.style.transform = 'translateX(' + link.offsetLeft + 'px)';
+    glide.style.opacity = '1';
+    if (first) requestAnimationFrame(() => { glide.style.transitionProperty = ''; });
+  }
+  nav.addEventListener('pointerover', e => {
+    if (e.pointerType === 'mouse') {
+      hovered = e.target.closest('a');
+      placeGlide();
+    }
+  });
+  nav.addEventListener('pointerleave', () => { hovered = null; placeGlide(); });
+  nav.addEventListener('focusin', placeGlide);
+  nav.addEventListener('focusout', () => requestAnimationFrame(placeGlide));
+  new ResizeObserver(placeGlide).observe(nav);
+  document.fonts.ready.then(placeGlide);
+
+  // Вне новогодних каникул страница возвращается к обычному оформлению.
+  const today = new Date();
+  const december = today.getMonth() === 11 && today.getDate() >= 15;
+  if (config.holidays && (december || (today.getMonth() === 0 && today.getDate() <= 8))) {
+    document.documentElement.classList.add('winter');
+    $('.greeting span').textContent = december ? 'С наступающим ' + (today.getFullYear() + 1) + ' годом!' : 'С Новым годом!';
+    $('.greeting').hidden = false;
+  }
+
   function locationBar() {
     const screen = screens.findLast(item => item.getBoundingClientRect().top <= innerHeight * .42);
     header.classList.toggle('scrolled', scrollY > 50);
     if (!screen || active === screen) return;
     active = screen;
     $('.counter b').textContent = String(screens.indexOf(screen) + 1).padStart(2, '0');
-    all('nav a').forEach(link => {
+    all('nav a, .head-book').forEach(link => {
       if (link.hash === '#' + screen.id) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    placeGlide();
   }
   window.addEventListener('scroll', locationBar, {passive:true});
   window.addEventListener('resize', locationBar);

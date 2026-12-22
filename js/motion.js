@@ -53,11 +53,28 @@
   const profile = packages.querySelector('.profile');
   const blades = gsap.utils.toArray('.blade');
 
-  // Короткое раскрытие строк при входе и плавный отъезд камеры от машины.
+  // Сохраняем пробелы, чтобы слова переносились и копировались как обычный текст.
+  function wordsOf(line, lift = true) {
+    const words = line.textContent.trim().split(/\s+/).map(value => {
+      const part = document.createElement('span');
+      if (lift) part.className = 'word-reveal';
+      part.textContent = value;
+      return part;
+    });
+    line.replaceChildren(...words.flatMap((word,i) => i ? [' ',word] : [word]));
+    return words;
+  }
+  function plain(line) { line.replaceChildren(line.textContent); }
+
+  // Шапка и две строки заголовка входят в одном ритме.
   motion.add('(prefers-reduced-motion:no-preference)', () => {
     const intro = gsap.timeline({defaults:{ease:'power3.out'}});
-    intro.fromTo('h1 b', {yPercent:103,opacity:.2},
-        {yPercent:0, opacity:1, duration:.82, stagger:.08},0)
+    const lines = gsap.utils.toArray('h1 b');
+    const words = lines.flatMap(line => wordsOf(line));
+    intro.fromTo('.head', {y:-14,opacity:.2}, {y:0,opacity:1,duration:.52},0)
+      .fromTo(words, {yPercent:78,rotationX:-32,opacity:0},
+        {yPercent:0,rotationX:0,opacity:1,duration:.76,stagger:.07,
+          onComplete:() => lines.forEach(plain)},.045)
       .fromTo('.eyebrow, #promise, .filmbar, .dock', {y:15,opacity:0},
         {y:0,opacity:1,duration:.64,stagger:.07},.12);
     gsap.to('.pitch',{yPercent:-23,opacity:.15,ease:'none',scrollTrigger:{
@@ -65,7 +82,7 @@
     }});
     gsap.fromTo('.film', {scale:1.04}, {scale:1,yPercent:10,ease:'none',
       scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
-    return () => intro.kill();
+    return () => { intro.kill(); lines.forEach(plain); };
   });
 
   // На коротком экране не удерживаем секцию. Каждая строка доступна с первого кадра.
@@ -110,28 +127,33 @@
   // Подсветка фразы по словам и подъём крупных кадров по мере прокрутки.
   motion.add('(prefers-reduced-motion:no-preference)', () => {
     const titles = gsap.utils.toArray('.section-top h2, #process h2, .package-intro h2');
-    const originals = titles.map(el => el.textContent);
-    titles.forEach((title,i) => {
-      const words = originals[i].split(' ').map(word => {
-        const node = document.createElement('span');
-        node.textContent = word;
-        return node;
-      });
-      title.replaceChildren(...words.flatMap((word,j) => j ? [' ',word] : [word]));
+    titles.forEach(title => {
+      const words = wordsOf(title);
       const pin = trigger.getById('packages');
       const anchored = pin && title.closest('#packages');
       const offset = () => title.getBoundingClientRect().top - packages.getBoundingClientRect().top;
-      gsap.fromTo(words,{opacity:.26},{opacity:1,stagger:.34,ease:'none',scrollTrigger:{
+      gsap.fromTo(words,{opacity:.16,yPercent:22},{opacity:1,yPercent:0,stagger:.29,ease:'power1.out',scrollTrigger:{
         trigger:title, start:anchored ? () => pin.start + offset() - innerHeight * .97 : 'top 97%',
         end:anchored ? () => pin.start + offset() - innerHeight * .53 : 'top 53%',scrub:true
       }});
     });
-    for (const selector of ['.section-top + .comparison figure', '.steps button', '.warranty article','.reviews,.final form']) {
+    // В описаниях свет проходит по словам вслед за прокруткой.
+    const copy = gsap.utils.toArray('.warranty p, .reviews > p, .comparison h3 + p');
+    copy.forEach(line => {
+      const words = wordsOf(line,false);
+      gsap.fromTo(words,{opacity:.32},{opacity:1,stagger:.16,duration:.42,ease:'none',
+        scrollTrigger:{trigger:line,start:'top 96%',end:'top 73%',scrub:.18}});
+    });
+    const finalTitle = document.querySelector('.reviews h2');
+    gsap.fromTo('.reviews h2 > span', {opacity:.25,yPercent:30},
+      {opacity:1,yPercent:0,duration:.65,stagger:.09,ease:'power3.out',
+        scrollTrigger:{trigger:finalTitle,start:'top 93%'}});
+    for (const selector of ['.section-top + .comparison figure', '.steps button', '.warranty article','.final form']) {
       const elements = gsap.utils.toArray(selector);
       gsap.fromTo(elements,{y:32,opacity:.35},{y:0,opacity:1,ease:'power3.out',duration:.72,
         stagger:.085,scrollTrigger:{trigger:elements[0],start:'top 94%',toggleActions:'play none none none'}});
     }
-    return () => titles.forEach(title => title.replaceChildren(title.textContent));
+    return () => [...titles,...copy].forEach(plain);
   });
   document.fonts.ready.then(() => trigger.refresh());
   window.addEventListener('pageshow', () => trigger.refresh());

@@ -21,16 +21,16 @@
   <link rel="preload" as="font" href="./assets/fonts/onest.woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/plus-jakarta-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="./assets/arrival.webp">
-  <link rel="stylesheet" href="./css/base.css">
-  <link rel="stylesheet" href="./css/sections.css">
-  <link rel="stylesheet" href="./css/booking.css">
+  <link rel="stylesheet" href="./css/base.css?v=20261222">
+  <link rel="stylesheet" href="./css/sections.css?v=20261222">
+  <link rel="stylesheet" href="./css/booking.css?v=20261222">
   <script defer src="./js/vendor/gsap.min.js"></script>
   <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./js/vendor/stage.js"></script>
-  <script defer src="./js/config.js"></script>
-  <script defer src="./js/site.js"></script>
-  <script defer src="./js/booking.js"></script>
-  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/config.js?v=20261222"></script>
+  <script defer src="./js/site.js?v=20261222"></script>
+  <script defer src="./js/booking.js?v=20261222"></script>
+  <script defer src="./js/motion.js?v=20261222"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -51,11 +51,15 @@
     <div class="wrap head">
       <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a>
       <nav id="nav" aria-label="Главное меню">
-        <a href="#packages">Пакеты и цены</a><a href="#quality">Стандарты</a><a href="#result">До / После</a><a href="#process">Процесс</a>
-        <a href="#booking" class="mobile-link">Заявка</a>
+        <span class="nav-glide" aria-hidden="true"></span>
+        <a href="#packages">Пакеты и цены <small>PPF</small></a>
+        <a href="#quality">Стандарты</a>
+        <a href="#result">До / После</a>
+        <a href="#process">Как работаем</a>
       </nav>
       <a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a>
-      <div class="counter"><b>01</b><span>/</span>06</div>
+      <a class="head-book" href="#booking">Записаться</a>
+      <span class="counter" aria-hidden="true"><b>01</b> / 06</span>
       <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
     </div>
   </header>
@@ -67,9 +71,12 @@
       </div>
       <div class="wrap hero">
         <div class="pitch">
-          <div class="eyebrow">Детейлинг и оклейка PPF</div>
+          <div class="eyebrow">
+            <svg class="crystal" aria-hidden="true" viewBox="0 0 32 32"><g id="axis"><path d="M16 1v30M12 5l4 4 4-4M12 27l4-4 4 4"/></g><use href="#axis" transform="rotate(60 16 16)"/><use href="#axis" transform="rotate(120 16 16)"/></svg>
+            Детейлинг и оклейка PPF
+          </div>
           <h1><span><b>Защита кузова</b></span> <span><b>от сколов</b></span></h1>
-          <p id="promise">Закроем прозрачной плёнкой капот, бампер, передние крылья, фары и зеркала.</p>
+          <p id="promise">Оклеим капот, бампер, передние крылья, фары и зеркала прозрачной плёнкой.</p>
         </div>
         <div class="filmbar">
           <a href="#packages"><span><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></span>Смотреть пакеты</a>
@@ -209,8 +216,8 @@
     <section id="booking" data-screen class="block">
       <div class="wrap final">
         <div class="reviews">
-          <h2>Сколько стоит<br> детейлинг?</h2>
-          <p>Выберите класс машины и услуги. Итог обновится сразу.</p>
+          <h2><span>Сколько стоит</span><br> <span>детейлинг?</span></h2>
+          <p>Выберите класс авто и услуги. Сразу покажем, сколько будет стоить работа.</p>
           <div class="testimonials">
             <div class="review-heading"><h3><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> Из Telegram</h3>
               <button type="button" class="round" data-slide="-1" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -247,33 +254,37 @@
           </fieldset>
           <label class="field">О машине<textarea name="note" rows="2" placeholder="Модель, год и пожелания" maxlength="400"></textarea></label>
           <label class="field">Телефон или Telegram<input type="text" name="contact" required maxlength="33" placeholder="+7 (___) ___-__-__ или @username" autocomplete="off" spellcheck="false"></label>
-          <div class="total">Ориентировочно <output>от 65 000 ₽</output></div>
+          <div class="total">Итого <output>от 65 000 ₽</output></div>
           <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
         <div class="legal"><button type="button" data-open="consent">Текст согласия</button><button type="button" data-open="policy">Политика конфиденциальности</button></div>
         <label class="trap" aria-hidden="true">Сайт<input tabindex="-1" name="company_site" autocomplete="off"></label>
         <p class="error" role="alert"></p>
-        <button type="submit" class="cta">Проверить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <small>Демо. Сайт не отправит сообщение за вас.</small>
+        <button type="submit" class="cta">Посмотреть заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <small>Демо. Отправка вручную через Telegram.</small>
         </form>
       </div>
-      <footer class="wrap"><a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a></footer>
+      <footer class="wrap">
+        <div class="greeting" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1 7 8h3l-5 6h4l-6 6h18l-6-6h4l-5-6h3zM12 20v3"/></svg><span></span></div>
+        <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a></footer>
     </section>
   </main>
   <dialog id="quick" aria-labelledby="quick-title">
     <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <h3 id="quick-title">Уточнить цену</h3>
+    <h3 id="quick-title">Ваша заявка</h3>
     <form method="dialog" novalidate>
-      <div class="total"><span></span><output></output></div>
-      <p class="summary"></p>
-      <a class="extras" href="#booking">Выбрать несколько услуг</a>
+      <div class="offer">
+        <div class="total"><span></span><output></output></div>
+        <p class="summary"></p>
+      </div>
+      <a class="extras" href="#booking">Изменить услуги или класс авто <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <label class="field">Имя<input name="client" autocomplete="given-name" placeholder="Как к вам обращаться" required maxlength="50"></label>
       <label class="field">Телефон или Telegram<input type="text" name="contact" required maxlength="33" placeholder="+7 (___) ___-__-__ или @username" autocomplete="off" spellcheck="false"></label>
       <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
         <div class="legal"><button type="button" data-open="consent">Текст согласия</button><button type="button" data-open="policy">Политика конфиденциальности</button></div>
         <label class="trap" aria-hidden="true">Сайт<input tabindex="-1" name="company_site" autocomplete="off"></label>
         <p class="error" role="alert"></p>
-        <button type="submit" class="cta">Проверить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <small>Демо. Сайт не отправит сообщение за вас.</small>
+        <button type="submit" class="cta">Посмотреть заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <small>Демо. Отправка вручную через Telegram.</small>
     </form>
   </dialog>
   <dialog id="consent" aria-labelledby="consent-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
