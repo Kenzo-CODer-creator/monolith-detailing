@@ -199,3 +199,39 @@ dialog .phone .icon { color:var(--ink) }
   #quick .field { margin-top:6px }
   #quick .consent { margin-top:10px }
 }
+
+/* Расширенный просмотр использует те же цены и контуры, что и основной кадр. */
+#inspection { background:#080808; color:var(--white); --white:#fafaf9; border:1px solid #ffffff24; width:min(1200px,96vw); padding:0; border-radius:24px; overflow-x:hidden }
+#inspection .close { color:white; background:#242527; z-index:2; width:40px; height:40px; top:10px; right:10px }
+#inspection .close:hover { color:var(--bg); background:var(--yellow) }
+#inspection :focus-visible { outline-color:var(--yellow) }
+#inspection .profile { width:min(100%,123svh); margin:auto }
+.model-stage { padding-top:2vh; background-image:var(--mesh); background-size:var(--cell) var(--cell) }
+.model-order { border-top:1px solid #ffffff26; display:flex; align-items:center; justify-content:space-between; padding:24px 4%; gap:20px }
+#model-title { padding:0; margin:0; font-size:clamp(22px,2.1vw,32px) }
+#inspection .model-order p { color:var(--text); font-size:clamp(14px,1.3vw,18px); margin:6px 0 0 }
+#inspection .cta { width:auto; flex:none; background:var(--yellow); color:var(--bg); min-height:54px }
+#inspection .cta::before { background:white }
+@media(max-width:720px) {
+  .model-stage { padding-top:40px }
+  .model-order { display:grid; grid-template-columns:1fr; padding:20px; gap:16px }
+  #inspection .cta { width:100% }
+}
+/* Крупный план на телефоне. Все три метки остаются в пределах экрана. */
+@media(max-width:599px) and (orientation:portrait) {
+  .model-stage { overflow:hidden }
+  #inspection .profile { width:143%; max-width:none; transform:translateX(-11%); transition:transform .44s var(--ease) }
+  #inspection [data-coverage=hood] { transform:translateX(-8%) }
+  #inspection [data-coverage=body] { transform:translateX(-13%) }
+}
+@media(prefers-reduced-motion:reduce) {
+  #inspection .profile { transition:none }
+}
+@media(orientation:landscape) and (max-height:550px) {
+  #inspection { max-height:98dvh; border-radius:16px }
+  #inspection .profile { width:min(100%,120svh) }
+  .model-stage { padding-top:0 }
+  .model-order { display:flex; padding:10px 24px }
+  #inspection .model-order p { margin:0; font-size:12px }
+  #inspection .cta { min-height:44px; font-size:14px; padding-inline:16px }
+}

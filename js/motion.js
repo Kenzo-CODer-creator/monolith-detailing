@@ -68,7 +68,7 @@
 
   // Шапка и две строки заголовка входят в одном ритме.
   motion.add('(prefers-reduced-motion:no-preference)', () => {
-    const intro = gsap.timeline({defaults:{ease:'power3.out'}});
+    const intro = gsap.timeline({paused:true,defaults:{ease:'power3.out'}});
     const lines = gsap.utils.toArray('h1 b');
     const words = lines.flatMap(line => wordsOf(line));
     intro.fromTo('.head', {y:-14,opacity:.2}, {y:0,opacity:1,duration:.52},0)
@@ -77,6 +77,7 @@
           onComplete:() => lines.forEach(plain)},.045)
       .fromTo('.eyebrow, #promise, .filmbar, .dock', {y:15,opacity:0},
         {y:0,opacity:1,duration:.64,stagger:.07},.12);
+    window.entryReady.then(() => intro.play());
     gsap.to('.pitch',{yPercent:-23,opacity:.15,ease:'none',scrollTrigger:{
       trigger:'#home',start:'top top',end:'bottom 40%',scrub:true
     }});
@@ -105,8 +106,7 @@
         {rotationX:0,rotationY:0,scale:1,xPercent:0,opacity:1,duration:.83},0)
       .fromTo(blades,{xPercent:6,opacity:.72},
         {xPercent:0,opacity:1,duration:.55,stagger:.075},0)
-      .fromTo('.profile svg',{clipPath:'inset(0 76% 0 0)'},
-        {clipPath:'inset(0 0% 0 0)',duration:.78},.05)
+      .fromTo(profile.querySelectorAll('.pin'), {opacity:.68},{opacity:1,stagger:.07,duration:.48},.03)
       .to({},{duration:.17},.83);
   });
 

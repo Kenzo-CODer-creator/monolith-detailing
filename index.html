@@ -21,18 +21,34 @@
   <link rel="preload" as="font" href="./assets/fonts/onest.woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/plus-jakarta-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="./assets/arrival.webp">
-  <link rel="stylesheet" href="./css/base.css?v=20261222">
-  <link rel="stylesheet" href="./css/sections.css?v=20261222">
-  <link rel="stylesheet" href="./css/booking.css?v=20261222">
+  <link rel="stylesheet" href="./css/base.css?v=20261222b">
+  <link rel="stylesheet" href="./css/sections.css?v=20261222b">
+  <link rel="stylesheet" href="./css/booking.css?v=20261222b">
   <script defer src="./js/vendor/gsap.min.js"></script>
   <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./js/vendor/stage.js"></script>
-  <script defer src="./js/config.js?v=20261222"></script>
-  <script defer src="./js/site.js?v=20261222"></script>
-  <script defer src="./js/booking.js?v=20261222"></script>
-  <script defer src="./js/motion.js?v=20261222"></script>
+  <script defer src="./js/config.js?v=20261222b"></script>
+  <script defer src="./js/site.js?v=20261222b"></script>
+  <script defer src="./js/booking.js?v=20261222b"></script>
+  <script defer src="./js/motion.js?v=20261222b"></script>
 </head>
 <body>
+  <!-- Контур рисуется, пока загружаются шрифты и первый кадр. -->
+  <div class="arrival" role="status" aria-label="Загружаем MONOLITH">
+    <div class="entry-art" aria-hidden="true">
+      <svg viewBox="0 0 640 174" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <g class="silhouette">
+          <path pathLength="1" d="M56 147 28 144 32 118 42 88Q55 67 193 60L265 18C308 1 410 0 466 24L540 53 599 59 605 87 617 104 615 138 574 146"/>
+          <path pathLength="1" d="M154 148 470 148M208 60C264 24 281 16 337 16L390 16M398 17Q455 20 501 50L496 55 215 61"/>
+          <path pathLength="1" d="M47 98 Q85 74 157 74L582 64M142 88 424 80 466 74M162 135 442 128M388 17 385 56"/>
+          <path pathLength="1" d="M59 145a49 49 0 0 1 96 0M472 145a50 50 0 0 1 99 0"/>
+          <circle pathLength="1" cx="107" cy="134" r="36"/><circle pathLength="1" cx="521" cy="134" r="36"/>
+        </g>
+        <path class="headlight" d="m43 91 37-6-12 8-29 5" stroke-width="3"/>
+      </svg>
+      <div class="entry-brand"><span class="mark"></span><span data-brand>MONOLITH</span></div>
+    </div>
+  </div>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -94,25 +110,34 @@
       <div class="wrap package-layout">
         <div class="package-intro">
           <h2>Где нужна защита?</h2>
-          <p><span class="by-mouse">Наведите на пакет, чтобы увидеть зоны оклейки.</span><span class="by-touch">Смахните по фото, чтобы сравнить пакеты.</span></p>
+          <p>Нажмите на деталь кузова, чтобы выбрать пакет.</p>
         </div>
-        <figure class="profile" data-coverage="front" aria-live="polite">
-          <img src="./assets/studio.webp" width="1672" height="941" loading="lazy" alt="BMW в профиль. Подсвечены зоны риска.">
-          <!-- Контуры привязаны к исходному кадру, включая вырезы под окна и колёса. -->
-          <svg viewBox="0 0 1672 941" aria-hidden="true">
-            <defs>
-              <linearGradient id="tint" x1="0" x2="0.35" y1="0" y2="1">
-                <stop offset="0" stop-color="currentColor" stop-opacity=".42"/>
-                <stop offset="1" stop-color="currentColor" stop-opacity=".09"/>
-              </linearGradient>
-            </defs>
-            <g stroke="currentColor" stroke-width="2.6" fill="url(#tint)" stroke-linejoin="round">
-              <path class="zone hood" d="M194 520 Q284 453 577 435 L638 432 L615 449 Q320 467 194 520Z"/>
-              <path class="zone front" d="M194 520 Q345 463 615 449 Q578 474 580 514 Q578 591 590 664 L497 668 C501 461 205 479 232 705 L159 696 Q185 679 179 644 L164 620 L174 608 L165 591 L176 576 Q178 537 194 520Z M647 430 L671 424 Q677 384 712 389 Q729 387 725 416 L723 427 L681 433 L674 440 L654 440Z"/>
-              <path class="zone body" fill-rule="evenodd" d="M605 434 Q675 391 751 344 C842 285 1051 293 1163 331 C1266 365 1333 410 1382 417 L1451 424 L1490 421 L1501 439 L1506 511 L1536 553 L1541 626 L1533 666 L1417 686 C1435 457 1145 475 1164 694 L498 700 L497 668 L590 664 Q578 591 580 514 Q578 474 615 449 L638 432Z M642 430 Q751 336 850 326 Q916 315 1028 322 L1008 426 L731 436 L725 404 Q722 379 677 398Z M1040 322 L1016 425 L1232 420 Q1279 400 1230 377 Q1149 332 1040 322Z"/>
-            </g>
-          </svg>
-        </figure>
+        <div class="viewer">
+          <figure class="profile" data-coverage="front">
+            <img src="./assets/studio.webp" width="1672" height="941" loading="lazy" alt="BMW в профиль. Подсвечены зоны риска.">
+            <!-- Контуры привязаны к исходному кадру, включая вырезы под окна и колёса. -->
+            <svg class="paint" viewBox="0 0 1672 941" aria-hidden="true">
+              <defs>
+                <linearGradient id="tint" x1="0" x2="0.35" y1="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".42"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity=".09"/>
+                </linearGradient>
+              </defs>
+              <g stroke="currentColor" stroke-width="2.6" fill="url(#tint)" stroke-linejoin="round">
+                <path class="zone hood" d="M194 520 Q284 453 577 435 L638 432 L615 449 Q320 467 194 520Z"/>
+                <path class="zone front" d="M194 520 Q345 463 615 449 Q578 474 580 514 Q578 591 590 664 L497 668 C501 461 205 479 232 705 L159 696 Q185 679 179 644 L164 620 L174 608 L165 591 L176 576 Q178 537 194 520Z M647 430 L671 424 Q677 384 712 389 Q729 387 725 416 L723 427 L681 433 L674 440 L654 440Z"/>
+                <path class="zone body" fill-rule="evenodd" d="M605 434 Q675 391 751 344 C842 285 1051 293 1163 331 C1266 365 1333 410 1382 417 L1451 424 L1490 421 L1501 439 L1506 511 L1536 553 L1541 626 L1533 666 L1417 686 C1435 457 1145 475 1164 694 L498 700 L497 668 L590 664 Q578 591 580 514 Q578 474 615 449 L638 432Z M642 430 Q751 336 850 326 Q916 315 1028 322 L1008 426 L731 436 L725 404 Q722 379 677 398Z M1040 322 L1016 425 L1232 420 Q1279 400 1230 377 Q1149 332 1040 322Z"/>
+              </g>
+            </svg>
+            <button type="button" class="pin" data-zone="hood" aria-pressed="false">Капот<i></i></button>
+            <button type="button" class="pin" data-zone="front" aria-pressed="true">Зоны риска<i></i></button>
+            <button type="button" class="pin" data-zone="body" aria-pressed="false">Весь кузов<i></i></button>
+          </figure>
+          <div class="model-tools">
+            <button type="button" class="expand" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg>Увеличить</button>
+            <button type="button" class="share"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 7l2-2a4 4 0 1 1 6 6l-4 4a4 4 0 0 1-6 0M10 17l-2 2a4 4 0 1 1-6-6l4-4a4 4 0 0 1 6 0M8 16l8-8"/></svg><span aria-live="polite">Ссылка на пакет</span></button>
+          </div>
+        </div>
         <div class="blades">
           <button class="blade" data-package="hood" aria-haspopup="dialog">
             <b>Капот</b><strong data-price="hood">от 15 000 ₽</strong>
@@ -268,6 +293,19 @@
         <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a></footer>
     </section>
   </main>
+  <dialog id="inspection" aria-labelledby="model-title">
+    <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <div class="model-stage"></div>
+    <div class="model-order">
+      <div aria-live="polite"><h3 id="model-title">Зоны риска</h3><p></p></div>
+      <button type="button" class="cta" aria-haspopup="dialog"><span></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div>
+  </dialog>
+  <dialog id="package-link" aria-labelledby="link-title">
+    <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 id="link-title">Ссылка на пакет</h3>
+    <label class="field">Скопируйте ссылку<input readonly type="url"></label>
+  </dialog>
   <dialog id="quick" aria-labelledby="quick-title">
     <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     <h3 id="quick-title">Ваша заявка</h3>

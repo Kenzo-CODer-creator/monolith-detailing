@@ -66,11 +66,41 @@
     refresh();
   });
 
+  // Разворачиваем копию фото без переноса закреплённого блока и без повторения SVG-идентификаторов.
+  const profile = $('.viewer .profile');
+  const inspection = $('#inspection');
+  const enlarged = profile.cloneNode(true);
+  enlarged.querySelector('linearGradient').id = 'inspect-tint';
+  enlarged.querySelector('g[fill]').setAttribute('fill','url(#inspect-tint)');
+  const packages = all('[data-package]').map(node => node.dataset.package);
+  const share = $('.share');
+  let sharedTimer;
+  function resetShare() {
+    clearTimeout(sharedTimer);
+    share.classList.remove('copied');
+    share.querySelector('span').textContent = 'Ссылка на пакет';
+  }
   function highlight(id) {
-    const profile = $('.profile');
-    profile.dataset.coverage = id;
-    profile.querySelector('img').alt = 'BMW в профиль. Пакет «' + services[id].name + '». ' + services[id].copy;
+    if (!packages.includes(id)) return;
+    if (profile.dataset.coverage !== id) resetShare();
+    for (const figure of [profile,enlarged]) {
+      figure.dataset.coverage = id;
+      figure.querySelector('img').alt = 'BMW в профиль. Пакет «' + services[id].name + '». ' + services[id].copy;
+      figure.querySelectorAll('.pin').forEach(button => {
+        button.setAttribute('aria-pressed',String(button.dataset.zone === id));
+      });
+    }
     all('[data-package]').forEach(b => b.classList.toggle('selected', b.dataset.package === id));
+    $('#model-title').textContent = services[id].name;
+    $('.model-order p').textContent = heroClass.selectedOptions[0].textContent + ' · ' + services[id].copy;
+    $('.model-order .cta span').textContent = 'Заявка · ' + money(price(id));
+  }
+  // Меняем только пакет плёнки. Уже выбранные полировка, керамика и химчистка остаются.
+  function chooseCoverage(id) {
+    if (!packages.includes(id)) return;
+    service.value = id;
+    choices.filter(el => services[el.value].ppf).forEach(el => el.checked = el.value === id);
+    refresh();
   }
   function showQuick() {
     const id = service.value;
@@ -84,35 +114,84 @@
   $('#calculate').addEventListener('click', showQuick);
   for (const button of all('[data-package]')) {
     const id = button.dataset.package;
-    button.addEventListener('click', () => { selectOne(id); showQuick(); });
+    button.addEventListener('click', () => { chooseCoverage(id); showQuick(); });
     button.addEventListener('focus', () => highlight(id));
     button.addEventListener('pointerdown', () => highlight(id));
     button.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') highlight(id);
     });
   }
-  // Свайп меняет только предпросмотр. Вертикальная прокрутка остаётся нативной.
-  const profile = $('.profile');
-  const packages = all('[data-package]').map(node => node.dataset.package);
-  let start;
-  profile.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    start = {id:e.pointerId,x:e.clientX,y:e.clientY};
-    profile.setPointerCapture(e.pointerId);
+  // Вертикальные жесты оставляем браузеру. После свайпа отменяем только сопутствующий клик.
+  for (const figure of [profile,enlarged]) {
+    let start, swiped = false;
+    figure.addEventListener('pointerdown', e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      swiped = false;
+      start = {id:e.pointerId,x:e.clientX,y:e.clientY};
+      e.target.setPointerCapture(e.pointerId);
+    });
+    figure.addEventListener('pointercancel', () => { start = null; });
+    figure.addEventListener('pointerup', e => {
+      if (e.pointerId !== start?.id) return;
+      const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;
+      swiped = true;
+      const current = packages.indexOf(figure.dataset.coverage);
+      chooseCoverage(packages[(current - Math.sign(dx) + packages.length) % packages.length]);
+    });
+    figure.addEventListener('click', e => {
+      if (swiped && e.detail) return;
+      const pin = e.target.closest('[data-zone]');
+      if (pin) chooseCoverage(pin.dataset.zone);
+      else if (e.target.matches('.zone')) chooseCoverage(packages.find(id => e.target.classList.contains(id)));
+    });
+  }
+  $('.expand').addEventListener('click', () => {
+    highlight(profile.dataset.coverage);
+    inspection.querySelector('.model-stage').append(enlarged);
+    inspection.showModal();
+    inspection.scrollTop = 0;
   });
-  profile.addEventListener('lostpointercapture', () => { start = null; });
-  profile.addEventListener('pointerup', e => {
-    if (e.pointerId !== start?.id) return;
-    const dx = e.clientX - start.x;
-    if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(e.clientY - start.y)) return;
-    const current = packages.indexOf(profile.dataset.coverage);
-    highlight(packages[(current - Math.sign(dx) + packages.length) % packages.length]);
+  inspection.addEventListener('close', () => { if (!inspection.open) enlarged.remove(); });
+  $('.model-order .cta').addEventListener('click', () => {
+    chooseCoverage(profile.dataset.coverage);
+    inspection.close();
+    showQuick();
+  });
+
+  // При копировании строим новую ссылку только из проверенных кода пакета и класса.
+  share.addEventListener('click', async () => {
+    const url = new URL(location.protocol === 'file:' ? $('link[rel=canonical]').href : location.pathname, location.href);
+    url.searchParams.set('ppf',profile.dataset.coverage);
+    url.searchParams.set('car',heroClass.value);
+    url.hash = 'packages';
+    try {
+      await navigator.clipboard.writeText(url.href);
+      resetShare();
+      share.classList.add('copied');
+      share.querySelector('span').textContent = 'Скопировано';
+      sharedTimer = setTimeout(resetShare,2400);
+    } catch {
+      const field = $('#package-link input');
+      field.value = url.href;
+      $('#package-link').showModal();
+      field.select();
+    }
   });
   $('.blades').addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
     if (!quick.open && !$('.blades :focus-visible')) highlight(services[service.value].ppf ? service.value : 'front');
   });
-  refresh();
+  const query = new URLSearchParams(location.search);
+  const shared = query.get('ppf');
+  if (packages.includes(shared)) {
+    const car = query.get('car');
+    if ([...heroClass.options].some(option => option.value === car)) {
+      heroClass.value = detailed.elements.car.value = car;
+    }
+    selectOne(shared);
+  } else refresh();
 
   // В ссылке только публичное имя. Черновик пользователь переносит сам.
   function telegramLink() {

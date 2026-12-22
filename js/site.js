@@ -3,6 +3,30 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => document.querySelectorAll(selector);
   const config = window.SITE_CONFIG;
+  // Ждём только первый кадр и шрифты. Видео может догружаться уже на странице.
+  const cover = $('.arrival');
+  const poster = new Image();
+  poster.src = $('#intro').poster;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const assets = Promise.allSettled([poster.decode(), document.fonts.ready]);
+  const skip = location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !cover.offsetWidth;
+  // Считаем от появления силуэта, чтобы время подключения к серверу не съедало анимацию.
+  const elapsed = cover.getAnimations()[0]?.currentTime || 0;
+  const minimum = Math.max(0, 880 - elapsed);
+  const loaded = Promise.all([assets,wait(minimum)]);
+  const interrupted = new Promise(resolve => {
+    const controller = new AbortController();
+    const dismiss = () => { controller.abort(); resolve(); };
+    ['pointerdown','keydown','wheel','touchstart'].forEach(event =>
+      window.addEventListener(event,dismiss,{once:true,passive:true,signal:controller.signal}));
+    setTimeout(dismiss,Math.max(0,2000-elapsed));
+  });
+  window.entryReady = (skip ? Promise.resolve() : Promise.race([loaded,interrupted])).then(() => {
+    cover.classList.add('ready');
+    cover.style.pointerEvents = 'none';
+    if (skip) cover.remove();
+    else setTimeout(() => cover.remove(),460);
+  });
   const header = $('header');
   const menu = $('.menu');
   const screens = [...all('[data-screen]')];
