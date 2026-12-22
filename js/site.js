@@ -33,6 +33,47 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   all('[data-brand]').forEach(node => node.textContent = config.brand);
+  // Большая надпись реагирует и на движение мыши, и на скольжение пальца.
+  const signature = $('.wordmark');
+  $('footer .brand').setAttribute('aria-label', config.brand + ' — наверх');
+  all('footer [data-brand]').forEach(label => {
+    label.replaceChildren(...Array.from(config.brand, (letter, index) => {
+      const slot = document.createElement('span');
+      slot.className = 'glyph';
+      slot.style.setProperty('--n', index);
+      const ink = document.createElement('i');
+      ink.textContent = ink.dataset.letter = letter;
+      slot.append(ink);
+      return slot;
+    }));
+  });
+  const letters = [...signature.querySelectorAll('.glyph')];
+  let lit, release;
+  function illuminate(letter) {
+    if (lit === letter) return;
+    lit?.classList.remove('hot');
+    lit = letter;
+    lit?.classList.add('hot');
+  }
+  function follow(e) {
+    if (!e.isPrimary) return;
+    clearTimeout(release);
+    const target = e.pointerType === 'touch' ? document.elementFromPoint(e.clientX, e.clientY) : e.target;
+    const letter = target?.closest('.glyph');
+    illuminate(letter && signature.contains(letter) ? letter : null);
+  }
+  signature.addEventListener('pointerover', follow);
+  signature.addEventListener('pointermove', follow);
+  signature.addEventListener('pointerdown', follow);
+  signature.addEventListener('pointerup', e => {
+    if (e.pointerType !== 'mouse') release = setTimeout(() => illuminate(null),550);
+  });
+  signature.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') illuminate(null); });
+  signature.addEventListener('pointercancel', () => illuminate(null));
+  $('footer .brand').addEventListener('focus', e => {
+    if (e.target.matches(':focus-visible')) illuminate(letters[Math.floor(letters.length / 2)]);
+  });
+  $('footer .brand').addEventListener('blur', () => illuminate(null));
   all('.phone').forEach(node => {
     node.href = 'tel:+' + config.phone.replace(/\D/g, '');
     node.querySelector('span').textContent = config.phone;
@@ -69,7 +110,7 @@
   // Прямые ссылки ведут сразу к рабочему состоянию закреплённой сцены.
   function go(id, smooth) {
     const target = document.getElementById(id);
-    if (!screens.includes(target)) return;
+    if (!target || (!screens.includes(target) && id !== 'signature')) return;
     const scene = window.ScrollTrigger?.getById(id);
     let top = target.getBoundingClientRect().top + scrollY;
     if (scene) top = scene.start + (scene.end - scene.start) * (id === 'result' ? .44 : .91);

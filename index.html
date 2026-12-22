@@ -21,16 +21,16 @@
   <link rel="preload" as="font" href="./assets/fonts/onest.woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/plus-jakarta-sans.woff2" crossorigin>
   <link rel="preload" as="image" href="./assets/arrival.webp">
-  <link rel="stylesheet" href="./css/base.css?v=20261222b">
-  <link rel="stylesheet" href="./css/sections.css?v=20261222b">
-  <link rel="stylesheet" href="./css/booking.css?v=20261222b">
+  <link rel="stylesheet" href="./css/base.css?v=20261222c">
+  <link rel="stylesheet" href="./css/sections.css?v=20261222c">
+  <link rel="stylesheet" href="./css/booking.css?v=20261222c">
   <script defer src="./js/vendor/gsap.min.js"></script>
   <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./js/vendor/stage.js"></script>
-  <script defer src="./js/config.js?v=20261222b"></script>
-  <script defer src="./js/site.js?v=20261222b"></script>
-  <script defer src="./js/booking.js?v=20261222b"></script>
-  <script defer src="./js/motion.js?v=20261222b"></script>
+  <script defer src="./js/config.js?v=20261222c"></script>
+  <script defer src="./js/site.js?v=20261222c"></script>
+  <script defer src="./js/booking.js?v=20261222c"></script>
+  <script defer src="./js/motion.js?v=20261222c"></script>
 </head>
 <body>
   <!-- Контур рисуется, пока загружаются шрифты и первый кадр. -->
@@ -288,11 +288,15 @@
         <small>Демо. Отправка вручную через Telegram.</small>
         </form>
       </div>
-      <footer class="wrap">
-        <div class="greeting" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1 7 8h3l-5 6h4l-6 6h18l-6-6h4l-5-6h3zM12 20v3"/></svg><span></span></div>
-        <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a></footer>
     </section>
   </main>
+  <footer id="signature">
+    <div class="wrap footer-top">
+        <div class="greeting" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 1 7 8h3l-5 6h4l-6 6h18l-6-6h4l-5-6h3zM12 20v3"/></svg><span></span></div>
+        <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a>
+    </div>
+    <div class="wrap wordmark" aria-hidden="true"><span data-brand>MONOLITH</span></div>
+  </footer>
   <dialog id="inspection" aria-labelledby="model-title">
     <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     <div class="model-stage"></div>

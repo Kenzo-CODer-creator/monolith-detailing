@@ -72,17 +72,18 @@
     const lines = gsap.utils.toArray('h1 b');
     const words = lines.flatMap(line => wordsOf(line));
     intro.fromTo('.head', {y:-14,opacity:.2}, {y:0,opacity:1,duration:.52},0)
-      .fromTo(words, {yPercent:78,rotationX:-32,opacity:0},
-        {yPercent:0,rotationX:0,opacity:1,duration:.76,stagger:.07,
+      .fromTo(words, {yPercent:103,rotationX:-46,opacity:0},
+        {yPercent:0,rotationX:0,opacity:1,duration:.84,stagger:.085,
           onComplete:() => lines.forEach(plain)},.045)
       .fromTo('.eyebrow, #promise, .filmbar, .dock', {y:15,opacity:0},
         {y:0,opacity:1,duration:.64,stagger:.07},.12);
-    window.entryReady.then(() => intro.play());
+    const ready = window.entryReady || Promise.resolve();
+    ready.then(() => { if (intro.parent) intro.play(); });
     gsap.to('.pitch',{yPercent:-23,opacity:.15,ease:'none',scrollTrigger:{
-      trigger:'#home',start:'top top',end:'bottom 40%',scrub:true
+      trigger:'#home',start:'top top',end:'bottom 40%',scrub:.2
     }});
     gsap.fromTo('.film', {scale:1.04}, {scale:1,yPercent:10,ease:'none',
-      scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
+      scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:.2}});
     return () => { intro.kill(); lines.forEach(plain); };
   });
 
@@ -124,36 +125,59 @@
       scrub:true, anticipatePin:1, onUpdate:render, onRefresh:render, refreshPriority:1});
     return () => cut(50);
   });
-  // Подсветка фразы по словам и подъём крупных кадров по мере прокрутки.
+  // Каждый заголовок успевает раскрыться, даже если быстро перейти по ссылке в меню.
   motion.add('(prefers-reduced-motion:no-preference)', () => {
-    const titles = gsap.utils.toArray('.section-top h2, #process h2, .package-intro h2');
+    const titles = gsap.utils.toArray('.section-top h2, #process h2, .package-intro h2, .warranty-title');
+    const onView = (element, start = 'top 94%') => ({
+      trigger:element, start, end:'bottom top', toggleActions:'play none restart reset'
+    });
     titles.forEach(title => {
-      const words = wordsOf(title);
       const pin = trigger.getById('packages');
       const anchored = pin && title.closest('#packages');
       const offset = () => title.getBoundingClientRect().top - packages.getBoundingClientRect().top;
-      gsap.fromTo(words,{opacity:.16,yPercent:22},{opacity:1,yPercent:0,stagger:.29,ease:'power1.out',scrollTrigger:{
-        trigger:title, start:anchored ? () => pin.start + offset() - innerHeight * .97 : 'top 97%',
-        end:anchored ? () => pin.start + offset() - innerHeight * .53 : 'top 53%',scrub:true
-      }});
+      const scene = onView(title);
+      if (anchored) {
+        scene.start = () => pin.start + offset() - innerHeight * .94;
+        scene.end = () => pin.end + offset() + title.offsetHeight;
+      }
+      gsap.fromTo(wordsOf(title),{opacity:.08,yPercent:66,rotationX:-44},
+        {opacity:1,yPercent:0,rotationX:0,duration:.72,stagger:.09,ease:'power3.out',scrollTrigger:scene});
     });
+    const finalTitle = document.querySelector('.reviews h2');
+    gsap.fromTo('.reviews h2 > span', {opacity:.12,yPercent:54,rotationX:-40},
+      {opacity:1,yPercent:0,rotationX:0,duration:.74,stagger:.11,ease:'power3.out',scrollTrigger:onView(finalTitle)});
+
     // В описаниях свет проходит по словам вслед за прокруткой.
     const copy = gsap.utils.toArray('.warranty p, .reviews > p, .comparison h3 + p');
     copy.forEach(line => {
-      const words = wordsOf(line,false);
-      gsap.fromTo(words,{opacity:.32},{opacity:1,stagger:.16,duration:.42,ease:'none',
-        scrollTrigger:{trigger:line,start:'top 96%',end:'top 73%',scrub:.18}});
+      gsap.fromTo(wordsOf(line,false),{opacity:.32},{opacity:1,stagger:.16,duration:.42,ease:'none',
+        scrollTrigger:{trigger:line,start:'top 96%',end:'top 73%',scrub:.2}});
     });
-    const finalTitle = document.querySelector('.reviews h2');
-    gsap.fromTo('.reviews h2 > span', {opacity:.25,yPercent:30},
-      {opacity:1,yPercent:0,duration:.65,stagger:.09,ease:'power3.out',
-        scrollTrigger:{trigger:finalTitle,start:'top 93%'}});
-    for (const selector of ['.section-top + .comparison figure', '.steps button', '.warranty article','.final form']) {
+    // Разные карточки могут занимать несколько экранов на телефоне.
+    for (const selector of ['.steps button', '.warranty article','.final form','.testimonials']) {
       const elements = gsap.utils.toArray(selector);
-      gsap.fromTo(elements,{y:32,opacity:.35},{y:0,opacity:1,ease:'power3.out',duration:.72,
-        stagger:.085,scrollTrigger:{trigger:elements[0],start:'top 94%',toggleActions:'play none none none'}});
+      const groups = selector === '.warranty article' ? elements.map(item => [item]) : [elements];
+      groups.forEach(group => gsap.fromTo(group,{y:38,opacity:.32},
+        {y:0,opacity:1,ease:'power3.out',duration:.72,stagger:.08,scrollTrigger:onView(group[0],'top 97%')}));
     }
-    return () => [...titles,...copy].forEach(plain);
+    // Кадры в скрытых вкладках запускаются только при реальном появлении на экране.
+    const media = gsap.utils.toArray('.comparison figure, .step');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle('in-shot',entry.isIntersecting));
+    });
+    media.forEach(item => observer.observe(item));
+
+    // Въезд букв и реакция на курсор идут на разных слоях.
+    const wordmark = document.querySelector('.wordmark');
+    gsap.fromTo(wordmark.querySelectorAll('.glyph'),{yPercent:60,opacity:.12,rotationX:-60},
+      {yPercent:0,opacity:1,rotationX:0,ease:'power3.out',duration:.78,stagger:.052,
+        scrollTrigger:{...onView(wordmark,'top 97%'),toggleClass:'arrived'}});
+    return () => {
+      observer.disconnect();
+      media.forEach(item => item.classList.remove('in-shot'));
+      wordmark.classList.remove('arrived');
+      [...titles,...copy].forEach(plain);
+    };
   });
   document.fonts.ready.then(() => trigger.refresh());
   window.addEventListener('pageshow', () => trigger.refresh());

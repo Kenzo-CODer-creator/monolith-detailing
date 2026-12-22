@@ -37,7 +37,7 @@
 
 /* Светлая зона расчёта */
 #booking,dialog { color-scheme:light; color:var(--ink); background:var(--silver); --white:var(--ink); --gray:var(--ash); --rule:var(--line) }
-#booking { padding-bottom:0 }
+#booking { padding-bottom:clamp(46px,8vh,92px) }
 .final { display:grid; gap:32px; align-items:start }
 .reviews { display:contents }
 .reviews>p { font-size:clamp(16px,1.4vw,24px); max-width:25em; color:var(--ash); margin-top:-18px }
@@ -108,9 +108,10 @@ input[type=checkbox]:checked:before { content:""; position:absolute; inset:3px 6
 #booking .cta,dialog .cta { background:var(--bg); color:white; width:100%; min-height:60px }
 #booking .cta::before,dialog .cta::before { background:var(--yellow) }
 .cta:disabled { opacity:.58; cursor:progress }
-footer { margin-top:clamp(46px,8vh,92px); padding:26px 0; gap:18px 32px; border-top:1px solid var(--rule); flex-wrap:wrap; justify-content:space-between }
-footer .mark { background:var(--ink) }
-footer .phone .icon,.up { color:var(--ink) }
+footer { display:block; background:var(--bg); overflow:clip }
+.footer-top { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:16px 24px; padding:clamp(24px,4vw,60px) 0 24px; border-bottom:1px solid var(--rule) }
+footer .greeting { color:var(--text) }
+footer .greeting .icon { color:var(--yellow) }
 .up .icon { transform:rotate(180deg) }
 footer button { order:4 }
 @media(min-width:910px) {
@@ -131,7 +132,7 @@ footer button { order:4 }
   #detailed .choice:hover { background:#fff5be; padding-left:14px }
   .field :is(input,textarea):hover,#detailed .key:hover { border-color:var(--ash) }
   #booking .cta:hover,dialog .cta:hover { color:var(--bg) }
-  :is(.legal button,.copy,.extras,footer button,footer .phone):hover { color:var(--ink); text-decoration-color:var(--ink); background:var(--yellow) }
+  :is(.legal button,.copy,.extras):hover { color:var(--ink); text-decoration-color:var(--ink); background:var(--yellow) }
 }
 
 /* Диалог помещается и на экране с открытой клавиатурой */
@@ -235,3 +236,54 @@ dialog .phone .icon { color:var(--ink) }
   #inspection .model-order p { margin:0; font-size:12px }
   #inspection .cta { min-height:44px; font-size:14px; padding-inline:16px }
 }
+
+/* Поднимаем сами буквы, а область касания остаётся на месте. */
+.wordmark {
+  container-type:inline-size; user-select:none; touch-action:pan-y pinch-zoom;
+  padding:clamp(38px,6vw,104px) 0 clamp(28px,4.6vw,80px);
+}
+.wordmark [data-brand] {
+  display:flex; justify-content:center; font:850 12.9cqw/1 unbounded,sans-serif;
+  letter-spacing:0; color:#88898c; white-space:nowrap
+}
+footer .brand [data-brand] { display:flex }
+.glyph { display:block; position:relative }
+.glyph i {
+  display:block; font-style:normal; pointer-events:none; position:relative;
+  transform-origin:center 65%; transition:transform .48s var(--ease),color .32s ease
+}
+.wordmark .glyph i {
+  background:linear-gradient(180deg,#9b9da3 6%,#47494f 54%,#202126 98%);
+  background-clip:text; color:transparent
+}
+.wordmark .glyph i::after {
+  content:attr(data-letter); position:absolute; inset:0; color:var(--yellow);
+  opacity:0; transition:opacity .42s var(--ease)
+}
+.wordmark .glyph.hot i::after { opacity:1; transition-duration:.18s }
+.wordmark .glyph.hot { z-index:1 }
+footer .brand:is(:hover,:focus-visible) .glyph i { color:var(--yellow) }
+@media(prefers-reduced-motion:no-preference) {
+  .wordmark .glyph.hot i { transform:translateY(-12%) scale(1.16); transition-duration:.26s }
+  .wordmark .glyph:has(~ .hot) i { transform:translateX(-.052em) }
+  .wordmark .hot ~ .glyph i { transform:translateX(.052em) }
+  .wordmark .glyph:has(+ .hot) i { transform:translate(-.083em,-4%) }
+  .wordmark .hot + .glyph i { transform:translate(.083em,-4%) }
+  .wordmark .glyph:has(+ .hot) i::after,.wordmark .hot + .glyph i::after { opacity:.28 }
+  footer .brand:is(:hover,:focus-visible) .glyph i { transform:translateY(-10%) scale(1.06); transition-delay:calc(var(--n) * 22ms) }
+  footer .brand .glyph:hover i { transform:translateY(-20%) scale(1.28) }
+}
+@media(forced-colors:active) { .wordmark .glyph i { color:CanvasText } }
+
+/* Мягкий блик при входе и независимая от него подсветка под пальцем. */
+@media(prefers-reduced-motion:no-preference) {
+  .wordmark.arrived .glyph i::before {
+    content:attr(data-letter); position:absolute; inset:0; color:var(--yellow);
+    opacity:0; animation:reflection .82s calc(var(--n) * 68ms) ease-out
+  }
+  .comparison .in-shot img { animation:develop 1.05s var(--ease) both }
+  .step.in-shot > :first-child { animation:frame-in .76s var(--ease) both }
+}
+@keyframes reflection { 24% { opacity:.76 } }
+@keyframes develop { from { opacity:.35; transform:translateY(7%) scale(1.19) } }
+@keyframes frame-in { from { clip-path:inset(0 0 42% round var(--radius)) } to { clip-path:inset(0 round var(--radius)) } }
