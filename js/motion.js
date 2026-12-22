@@ -8,41 +8,112 @@
   const handle = split.querySelector('.cut');
   const labels = document.querySelectorAll('.split-labels h2');
   const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
-  let drag = null;
+  const mobile = matchMedia('(max-width:959px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const wipe = split.querySelector('.wipe');
+  const modes = [...document.querySelectorAll('[data-view]')];
+  let drag = null, held = false, change = null;
+  let position = 50, selected, lastValue;
 
-  // Положение ручки и граница обеих фотографий всегда совпадают.
+  // На телефоне двигаем две лёгкие плоскости в противоположные стороны.
+  // Фото остаётся на месте, меняется только граница между кадрами.
   function cut(x) {
+    position = x;
     const value = clamp(x, 0, 100);
-    mask.style.setProperty('--mid', x + '%');
+    if (mobile.matches) {
+      wipe.style.transform = 'translate3d(' + x / 1.5 + '%,0,0) skewX(-12deg)';
+      mask.style.transform = 'skewX(12deg) translate3d(' + -x + '%,0,0)';
+      handle.classList.toggle('is-away', x < 12.5 || x > 99);
+      const mode = x >= 100 ? 100 : x <= 0 ? 0 : 50;
+      if (mode !== selected) {
+        selected = mode;
+        modes.forEach(btn => btn.setAttribute('aria-pressed',String(+btn.dataset.view === mode)));
+      }
+    } else {
+      mask.style.setProperty('--mid', x + '%');
+      labels[0].style.opacity = clamp(value / 18, 0, 1);
+      labels[1].style.opacity = clamp((100 - value) / 22, 0, 1);
+    }
     handle.style.transform = 'translate3d(' + x + '%,0,0)';
-    range.value = Math.round(value);
-    range.setAttribute('aria-valuetext', 'До ' + range.value + '%, после ' + (100 - range.value) + '%');
-    labels[0].style.opacity = clamp(value / 18, 0, 1);
-    labels[1].style.opacity = clamp((100 - value) / 22, 0, 1);
+    if (lastValue !== Math.round(value)) {
+      lastValue = Math.round(value);
+      range.value = lastValue;
+      range.setAttribute('aria-valuetext', 'До ' + lastValue + '%, после ' + (100 - lastValue) + '%');
+    }
   }
-  function manual(value) {
-    const margin = 31 / split.clientWidth * 100;
-    cut(clamp(value, margin, 100 - margin));
+  function stopChange() {
+    change?.kill();
+    change = null;
   }
+  function switchView(value) {
+    held = true;
+    stopChange();
+    const target = value === 0 ? -10 : value === 100 ? 110 : 50;
+    if (still.matches || !gsap) return cut(target);
+    const from = { x:position };
+    change = gsap.to(from, {x:target, duration:.47, ease:'power2.inOut', onUpdate:() => cut(from.x)});
+  }
+  modes.forEach(button => button.addEventListener('click',() => switchView(+button.dataset.view)));
+  function manual(value, width) {
+    stopChange();
+    held = mobile.matches;
+    const margin = (mobile.matches ? 24 : 31) / width * 100;
+    const shift = mobile.matches ? 6.48 : 0;
+    cut(clamp(value,margin + shift,100 - margin + shift));
+  }
+  function cancelDrag() {
+    drag = null;
+    split.classList.remove('moving');
+  }
+  // Вертикальному жесту сразу отдаём страницу. Касание без движения работает как нажатие.
   split.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
     const rect = split.getBoundingClientRect();
-    const handleX = handle.getBoundingClientRect().x;
+    const handleX = rect.left + rect.width * (position - (mobile.matches ? 6.48 : 0)) / 100;
     const offset = Math.abs(e.clientX - handleX) < 32 ? e.clientX - handleX : 0;
-    drag = { id:e.pointerId, left:rect.x + offset, width:rect.width };
-    split.setPointerCapture(e.pointerId);
-    if (e.pointerType === 'mouse') manual((e.clientX - drag.left) / drag.width * 100);
-  });
-  function dragTo(e) {
-    if (drag?.id === e.pointerId) manual((e.clientX - drag.left) / drag.width * 100);
+    drag = { id:e.pointerId, left:rect.x + offset, width:rect.width, x:e.clientX, y:e.clientY, locked:false };
+    if (e.pointerType === 'mouse') {
+      split.setPointerCapture(e.pointerId);
+      move(e,true);
+    }
+  },{passive:true});
+  function move(e,up) {
+    if (drag?.id !== e.pointerId) return;
+    if (!drag.locked) {
+      const dx = Math.abs(e.clientX - drag.x), dy = Math.abs(e.clientY - drag.y);
+      if (dy > dx && dy > 5) return cancelDrag();
+      if (!up && dx < 5) return;
+      drag.locked = true;
+      if (mobile.matches) split.classList.add('moving');
+    }
+    manual((e.clientX - drag.left) / drag.width * 100 + (mobile.matches ? 6.48 : 0),drag.width);
   }
-  split.addEventListener('pointermove', dragTo);
-  split.addEventListener('pointerup', dragTo);
-  split.addEventListener('lostpointercapture', () => { drag = null; });
-  range.addEventListener('input', () => manual(Number(range.value)));
-  range.addEventListener('focus', () => {
-    if (+range.value === 100 || +range.value === 0) manual(50);
+  split.addEventListener('pointermove', e => move(e,false), {passive:true});
+  split.addEventListener('pointerup', e => {
+    if (e.pointerId === drag?.id) { move(e,true); cancelDrag(); }
+  }, {passive:true});
+  split.addEventListener('pointercancel',cancelDrag);
+  split.addEventListener('lostpointercapture',cancelDrag);
+  range.addEventListener('input', () => {
+    if (!mobile.matches) return manual(+range.value,split.clientWidth);
+    stopChange();
+    held = true;
+    cut(+range.value);
   });
+  range.addEventListener('focus', () => {
+    if (+range.value === 100 || +range.value === 0) manual(50,split.clientWidth);
+  });
+  function resetView() {
+    stopChange();
+    cancelDrag();
+    held = false;
+    mask.style.removeProperty('transform');
+    wipe.style.removeProperty('transform');
+    handle.classList.remove('is-away');
+    cut(50);
+  }
+  mobile.addEventListener('change',resetView);
+  still.addEventListener('change',resetView);
   cut(50);
   if (!gsap || !trigger) return;
   gsap.registerPlugin(trigger);
@@ -90,13 +161,12 @@
   // На коротком экране не удерживаем секцию. Каждая строка доступна с первого кадра.
   motion.add({
     desktop:'(min-width:960px) and (min-height:640px)',
-    tablet:'(min-width:600px) and (max-width:959px) and (min-height:930px)',
-    phone:'(max-width:599px) and (min-height:740px)',
+    compact:'(max-width:959px)',
     reduced:'(prefers-reduced-motion:reduce)'
   }, context => {
-    const { desktop, tablet, phone, reduced } = context.conditions;
+    const { desktop, reduced } = context.conditions;
     if (reduced) return;
-    const pin = (desktop || tablet || phone) && packages.offsetHeight <= innerHeight + 2;
+    const pin = desktop && packages.offsetHeight <= innerHeight + 2;
     const tl = gsap.timeline({
       scrollTrigger:{id:pin ? 'packages' : 'compact', trigger:packages,
         start:pin ? 'top top' : 'top 90%', end:pin ? () => '+=' + innerHeight * .52 : 'top 10%',
@@ -112,7 +182,20 @@
   });
 
   // Траектория Parallax Studio привязана к ScrollTrigger без второго движка прокрутки.
-  motion.add('(prefers-reduced-motion:no-preference) and (min-height:520px)', () => {
+  motion.add('(prefers-reduced-motion:no-preference) and (max-width:959px)', () => {
+    // Без закрепления. В середине движения есть пауза для сравнения обеих половин.
+    const path = window.ParallaxStudio.track([[0,.94],[.1,.84],[.39,.5],[.61,.5],[.92,.17],[1,.14]]);
+    const render = self => {
+      if (held || drag?.locked) return;
+      const x = path(self.progress)[0] * 100;
+      if (Math.abs(position - x) > .035) cut(x);
+    };
+    const enter = self => { held = false; stopChange(); render(self); };
+    trigger.create({id:'result',trigger:'#result',start:'top 61%',end:'top -46%',
+      onEnter:enter,onEnterBack:enter,onUpdate:render,onRefresh:render});
+    return resetView;
+  });
+  motion.add('(prefers-reduced-motion:no-preference) and (min-width:960px) and (min-height:520px)', () => {
     const path = window.ParallaxStudio.track([[0,1],[.08,1],[.44,.5],[.82,0],[1,0]]);
     const render = self => {
       if (drag) return;
@@ -180,5 +263,5 @@
     };
   });
   document.fonts.ready.then(() => trigger.refresh());
-  window.addEventListener('pageshow', () => trigger.refresh());
+  window.addEventListener('pageshow', event => { if (event.persisted || !mobile.matches) trigger.refresh(); });
 })();

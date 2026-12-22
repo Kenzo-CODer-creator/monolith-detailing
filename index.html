@@ -20,17 +20,18 @@
   <link rel="icon" href="./assets/mark.svg">
   <link rel="preload" as="font" href="./assets/fonts/onest.woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/plus-jakarta-sans.woff2" crossorigin>
-  <link rel="preload" as="image" href="./assets/arrival.webp">
-  <link rel="stylesheet" href="./css/base.css?v=20261222c">
-  <link rel="stylesheet" href="./css/sections.css?v=20261222c">
-  <link rel="stylesheet" href="./css/booking.css?v=20261222c">
+  <link rel="preload" as="image" href="./assets/arrival.webp" media="(min-width:960px)">
+  <link rel="preload" as="image" href="./assets/mobile/arrival.webp" media="(max-width:959px)">
+  <link rel="stylesheet" href="./css/base.css?v=20261222d">
+  <link rel="stylesheet" href="./css/sections.css?v=20261222d">
+  <link rel="stylesheet" href="./css/booking.css?v=20261222d">
   <script defer src="./js/vendor/gsap.min.js"></script>
   <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="./js/vendor/stage.js"></script>
-  <script defer src="./js/config.js?v=20261222c"></script>
-  <script defer src="./js/site.js?v=20261222c"></script>
-  <script defer src="./js/booking.js?v=20261222c"></script>
-  <script defer src="./js/motion.js?v=20261222c"></script>
+  <script defer src="./js/config.js?v=20261222d"></script>
+  <script defer src="./js/site.js?v=20261222d"></script>
+  <script defer src="./js/booking.js?v=20261222d"></script>
+  <script defer src="./js/motion.js?v=20261222d"></script>
 </head>
 <body>
   <!-- Контур рисуется, пока загружаются шрифты и первый кадр. -->
@@ -83,7 +84,10 @@
     <!-- Заезд в бокс и предварительный расчёт -->
     <section id="home" data-screen aria-label="Детейлинг">
       <div class="film">
-        <video id="intro" poster="./assets/arrival.webp" autoplay muted playsinline loop disablepictureinpicture preload="auto" aria-label="BMW M2 в свете ламп студии" src="./assets/arrival.mp4"></video>
+        <video id="intro" data-poster="./assets/arrival.webp" autoplay muted playsinline loop disablepictureinpicture preload="auto" aria-label="BMW M2 в свете ламп студии">
+          <source media="(max-width:959px)" src="./assets/mobile/arrival.mp4" type="video/mp4">
+          <source src="./assets/arrival.mp4" type="video/mp4">
+        </video>
       </div>
       <div class="wrap hero">
         <div class="pitch">
@@ -114,7 +118,7 @@
         </div>
         <div class="viewer">
           <figure class="profile" data-coverage="front">
-            <img src="./assets/studio.webp" width="1672" height="941" loading="lazy" alt="BMW в профиль. Подсвечены зоны риска.">
+            <picture><source media="(max-width:959px)" srcset="./assets/mobile/studio.webp"><img decoding="async" src="./assets/studio.webp" width="1672" height="941" loading="lazy" alt="BMW в профиль. Подсвечены зоны риска."></picture>
             <!-- Контуры привязаны к исходному кадру, включая вырезы под окна и колёса. -->
             <svg class="paint" viewBox="0 0 1672 941" aria-hidden="true">
               <defs>
@@ -166,21 +170,21 @@
         </div>
         <div class="comparison" id="ppf">
           <article>
-            <figure><img src="./assets/peeling.webp" width="2000" height="1125" loading="lazy" alt="Под край попала грязь"></figure>
+            <figure><picture><source media="(max-width:959px)" srcset="./assets/mobile/peeling.webp"><img decoding="async" src="./assets/peeling.webp" width="2000" height="1125" loading="lazy" alt="Под край попала грязь"></picture></figure>
             <p class="caption">До работы</p><h3>Под край попала грязь</h3><p>На изгибе капота отошла старая плёнка. Под неё попадают пыль и вода.</p>
           </article>
           <article>
-            <figure><img src="./assets/install.webp" width="2000" height="1125" loading="lazy" alt="Мастер наносит защитную плёнку"></figure>
+            <figure><picture><source media="(max-width:959px)" srcset="./assets/mobile/install.webp"><img decoding="async" src="./assets/install.webp" width="2000" height="1125" loading="lazy" alt="Мастер наносит защитную плёнку"></picture></figure>
             <p class="caption">Что делаем в <span data-brand>MONOLITH</span></p><h3>Прячем край плёнки</h3><p>Заводим край плёнки за деталь, если позволяет зазор. Снаружи линия среза не видна.</p>
           </article>
         </div>
         <div class="comparison" id="interior" hidden>
           <article>
-            <figure><img src="./assets/leather.webp" width="2000" height="1125" loading="lazy" alt="Грязь осталась в складках"></figure>
+            <figure><picture><source media="(max-width:959px)" srcset="./assets/mobile/leather.webp"><img decoding="async" src="./assets/leather.webp" width="2000" height="1125" loading="lazy" alt="Грязь осталась в складках"></picture></figure>
             <p class="caption">До работы</p><h3>Грязь осталась в складках</h3><p>На коже виден жирный блеск. В швах сиденья и у консоли скопилась пыль.</p>
           </article>
           <article>
-            <figure><img src="./assets/interior.webp" width="2000" height="1125" loading="lazy" alt="Чистим салон до швов"></figure>
+            <figure><picture><source media="(max-width:959px)" srcset="./assets/mobile/interior.webp"><img decoding="async" src="./assets/interior.webp" width="2000" height="1125" loading="lazy" alt="Чистим салон до швов"></picture></figure>
             <p class="caption">Что делаем в <span data-brand>MONOLITH</span></p><h3>Чистим салон до швов</h3><p>Мягкой щёткой очищаем кожу. Из ковролина вытягиваем грязь и остатки раствора экстрактором Kärcher.</p>
           </article>
         </div>
@@ -188,14 +192,19 @@
     </section>
     <!-- При прокрутке открывается чистая половина кадра -->
     <section id="result" data-screen aria-label="До и после детейлинга">
+      <div class="wrap compare-tools" role="group" aria-label="Режим сравнения">
+        <button type="button" data-view="100" aria-pressed="false">До</button>
+        <button type="button" data-view="50" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg>Сравнить</button>
+        <button type="button" data-view="0" aria-pressed="false">После</button>
+      </div>
       <div class="split">
-        <img src="./assets/before.webp" alt="Иллюстрация BMW после поездки по грязной дороге" loading="lazy" width="1672" height="941">
-        <img class="after" src="./assets/coupe.webp" alt="Чистый кузов BMW в студии" loading="lazy" width="2000" height="1125">
+        <picture><source media="(max-width:959px)" srcset="./assets/mobile/before.webp"><img decoding="async" src="./assets/before.webp" alt="Иллюстрация BMW после поездки по грязной дороге" loading="lazy" width="1672" height="941"></picture>
+        <picture class="wipe"><source media="(max-width:959px)" srcset="./assets/mobile/coupe.webp"><img decoding="async" class="after" src="./assets/coupe.webp" alt="Чистый кузов BMW в студии" loading="lazy" width="2000" height="1125"></picture>
         <div class="cut"><span><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg></span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Доля кадра до мойки">
       </div>
       <div class="wrap split-labels"><h2>До</h2><h2>После</h2></div>
-      <div class="wrap split-note"><span>Тяните линию для сравнения</span><span>Кадр «До» смоделирован</span></div>
+      <div class="wrap split-note"><span>Тяните линию для сравнения</span><span class="swipe-hint">Сдвиньте линию</span><span>Кадр «До» смоделирован</span></div>
     </section>
     <section id="process" data-screen class="block">
       <div class="wrap">
@@ -209,7 +218,7 @@
             <button aria-controls="step4" aria-pressed="false"><span>05</span>Тест водой<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
           <article id="step0" class="step">
-            <img src="./assets/front.webp" alt="Вымытая BMW в боксе" loading="lazy" width="2000" height="1125">
+            <picture><source media="(max-width:959px)" srcset="./assets/mobile/front.webp"><img decoding="async" src="./assets/front.webp" alt="Вымытая BMW в боксе" loading="lazy" width="2000" height="1125"></picture>
             <div><h3>Смываем дорожную грязь</h3><p>Очищаем кузов от битума и металлической пыли. Продуваем зазоры, чтобы из них не вытекла вода.</p></div>
           </article>
           <article id="step1" class="step" hidden>
@@ -217,15 +226,18 @@
             <div><h3>Плоттер режет плёнку по лекалам</h3><p>Оставляем запас на подворот. Нож не касается лака.</p></div>
           </article>
           <article id="step2" class="step" hidden>
-            <img src="./assets/install.webp" alt="Мастер разглаживает плёнку на капоте" loading="lazy" width="2000" height="1125">
+            <picture><source media="(max-width:959px)" srcset="./assets/mobile/install.webp"><img decoding="async" src="./assets/install.webp" alt="Мастер разглаживает плёнку на капоте" loading="lazy" width="2000" height="1125"></picture>
             <div><h3>Подворачиваем края</h3><p>Выгоняем раствор ракелем от центра к краям. Там, где позволяет зазор, заводим плёнку за кромку.</p></div>
           </article>
           <article id="step3" class="step" hidden>
-            <img src="./assets/coupe.webp" alt="Отражение света на полированном кузове" loading="lazy" width="2000" height="1125">
+            <picture><source media="(max-width:959px)" srcset="./assets/mobile/coupe.webp"><img decoding="async" src="./assets/coupe.webp" alt="Отражение света на полированном кузове" loading="lazy" width="2000" height="1125"></picture>
             <div><h3>Проверяем лак под лампами</h3><p>Подбираем пасту на небольшом участке. После каждого прохода проверяем отражение под разными углами.</p></div>
           </article>
           <article id="step4" class="step" hidden>
-            <video src="./assets/water.mp4" muted playsinline loop disablepictureinpicture preload="none" poster="./assets/beads.webp" aria-label="Тест покрытия водой"></video>
+            <video muted playsinline loop disablepictureinpicture preload="none" data-poster="./assets/beads.webp" aria-label="Тест покрытия водой">
+          <source media="(max-width:959px)" src="./assets/mobile/water.mp4" type="video/mp4">
+          <source src="./assets/water.mp4" type="video/mp4">
+        </video>
             <div><h3>Смотрим, как уходит вода</h3><p>На керамическом покрытии вода собирается в капли. Посмотрите, как они скатываются с капота.</p></div>
           </article>
         </div>
@@ -254,14 +266,15 @@
                 <p><b>Артём</b>Вчера забрал, а сегодня у дома минут пять искал, где кончается плёнка 😄 Нашёл, только когда открыл капот. Спасибо вам! <time>09:18</time></p>
               </blockquote>
               <blockquote hidden>
-                <img src="./assets/interior.webp" loading="lazy" alt="Салон после химчистки" width="2000" height="1125">
+                <picture><source media="(max-width:959px)" srcset="./assets/mobile/interior.webp"><img decoding="async" src="./assets/interior.webp" loading="lazy" alt="Салон после химчистки" width="2000" height="1125"></picture>
                 <p><b>Катя</b>Я уже забыла, что руль был матовый) И кофе между сиденьями отмыли, хотя я даже не сказала про него. Спасибо! <time>12:36</time></p>
               </blockquote>
               <blockquote hidden>
-                <img src="./assets/beads.webp" loading="lazy" alt="Капли дождя на капоте" width="2000" height="1125">
+                <picture><source media="(max-width:959px)" srcset="./assets/mobile/beads.webp"><img decoding="async" src="./assets/beads.webp" loading="lazy" alt="Капли дождя на капоте" width="2000" height="1125"></picture>
                 <p><b>Михаил</b>Вот так после дождя выглядит. Тронулся со светофора, и все капли с капота разом слетели 👍 <time>18:52</time></p>
               </blockquote>
             </div>
+            <div class="review-track" aria-hidden="true"></div>
             <small>Примеры сообщений для портфолио</small>
           </div>
         </div>

@@ -3,6 +3,13 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => document.querySelectorAll(selector);
   const config = window.SITE_CONFIG;
+  const mobile = matchMedia('(max-width:959px)');
+  function setPoster(video) {
+    const source = video.dataset.poster;
+    video.poster = mobile.matches ? source.replace('./assets/','./assets/mobile/') : source;
+  }
+  setPoster($('#intro'));
+  if (!mobile.matches) setPoster($('#step4 video'));
   // Ждём только первый кадр и шрифты. Видео может догружаться уже на странице.
   const cover = $('.arrival');
   const poster = new Image();
@@ -113,7 +120,7 @@
     if (!target || (!screens.includes(target) && id !== 'signature')) return;
     const scene = window.ScrollTrigger?.getById(id);
     let top = target.getBoundingClientRect().top + scrollY;
-    if (scene) top = scene.start + (scene.end - scene.start) * (id === 'result' ? .44 : .91);
+    if (scene?.pin) top = scene.start + (scene.end - scene.start) * (id === 'result' ? .44 : .91);
     window.scrollTo({ top, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
     target.tabIndex = -1;
     target.focus({preventScroll:true});
@@ -171,8 +178,19 @@
     $('.greeting').hidden = false;
   }
 
+  // На телефоне при прокрутке читаем готовые координаты, без повторного расчёта блоков.
+  let starts = [];
+  function measureScreens() {
+    if (mobile.matches) starts = screens.map(item => item.getBoundingClientRect().top + scrollY);
+    locationBar();
+  }
   function locationBar() {
-    const screen = screens.findLast(item => item.getBoundingClientRect().top <= innerHeight * .42);
+    const threshold = innerHeight * .42;
+    let screen;
+    for (let i = screens.length - 1; i >= 0; i--) {
+      const top = mobile.matches ? starts[i] - scrollY : screens[i].getBoundingClientRect().top;
+      if (top <= threshold) { screen = screens[i]; break; }
+    }
     header.classList.toggle('scrolled', scrollY > 50);
     if (!screen || active === screen) return;
     active = screen;
@@ -184,8 +202,11 @@
     placeGlide();
   }
   window.addEventListener('scroll', locationBar, {passive:true});
+  const layoutObserver = new ResizeObserver(measureScreens);
+  screens.forEach(section => layoutObserver.observe(section));
   window.addEventListener('resize', locationBar);
-  locationBar();
+  mobile.addEventListener('change',measureScreens);
+  measureScreens();
 
   // Вкладки оставляют весь текст в HTML.
   for (const group of all('.switch, .steps')) {
@@ -206,7 +227,9 @@
         panel.hidden = current !== button;
         if (panel.hidden) panel.querySelector('video')?.pause();
         else {
-          panel.querySelector('video')?.play().catch(() => {});
+          const clip = panel.querySelector('video');
+          if (clip && !clip.poster) setPoster(clip);
+          clip?.play().catch(() => {});
           if (!reduced.matches) {
             window.gsap?.fromTo([...panel.children], {opacity:.25, y:14},
               {opacity:1, y:0, duration:.46, stagger:.055, ease:'power3.out', overwrite:true});
@@ -229,8 +252,12 @@
 
   // Беззвучный фон. Если браузер ограничил автозапуск, пробуем после жеста и возврата.
   const film = $('#intro');
+  let nearHero = true;
   function resume() {
-    if (!document.hidden && film.paused) film.play().catch(() => {});
+    // За пределами первого экрана декодер телефона свободен для ролика с водой.
+    if (mobile.matches && (!nearHero || document.hidden)) {
+      if (!film.paused) film.pause();
+    } else if (!document.hidden && film.paused) film.play().catch(() => {});
   }
   film.muted = true;
   resume();
@@ -239,8 +266,10 @@
   document.addEventListener('pointerdown', resume, {passive:true});
   document.addEventListener('keydown', resume);
   new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) resume();
-  }).observe(film);
+    nearHero = entry.isIntersecting;
+    resume();
+  },{rootMargin:'160px 0px'}).observe(film);
+  mobile.addEventListener('change',resume);
   new IntersectionObserver(([entry]) => {
     const test = $('#step4 video');
     if (entry.isIntersecting && !test.closest('article').hidden) test.play().catch(() => {});
@@ -250,10 +279,31 @@
   // Листаем сообщения без автосмены, чтобы их успевали прочитать.
   const messages = [...all('.chat blockquote')];
   let index = 0;
-  all('[data-slide]').forEach(button => button.addEventListener('click', () => {
-    index = (index + Number(button.dataset.slide) + messages.length) % messages.length;
+  const track = $('.review-track');
+  const dots = messages.map(() => track.appendChild(document.createElement('span')));
+  dots[0].classList.add('current');
+  function slide(direction) {
+    dots[index].classList.remove('current');
+    index = (index + direction + messages.length) % messages.length;
+    dots[index].classList.add('current');
     messages.forEach((el,i) => el.hidden = i !== index);
     if (!reduced.matches) window.gsap?.fromTo(messages[index],
-      {opacity:.15,x:18*Number(button.dataset.slide)}, {opacity:1,x:0,duration:.36,ease:'power3.out',overwrite:true});
-  }));
+      {opacity:.15,x:18*direction}, {opacity:1,x:0,duration:.36,ease:'power3.out',overwrite:true});
+  }
+  all('[data-slide]').forEach(button => button.addEventListener('click', () => slide(Number(button.dataset.slide))));
+  const chat = $('.chat');
+  let touch = null;
+  chat.addEventListener('pointerdown', e => {
+    if (mobile.matches && e.isPrimary && e.pointerType !== 'mouse') {
+      touch = {id:e.pointerId,x:e.clientX,y:e.clientY};
+    }
+  },{passive:true});
+  chat.addEventListener('pointercancel',() => { touch = null; });
+  chat.addEventListener('pointerup',e => {
+    if (e.pointerId !== touch?.id) return;
+    const dx = e.clientX - touch.x;
+    const dy = e.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > Math.max(34,Math.abs(dy) * 1.3)) slide(-Math.sign(dx));
+  },{passive:true});
 })();
