@@ -1,0 +1,138 @@
+(() => {
+  'use strict';
+  const gsap = window.gsap;
+  const trigger = window.ScrollTrigger;
+  const split = document.querySelector('.split');
+  const range = split.querySelector('input');
+  const mask = split.querySelector('.after');
+  const handle = split.querySelector('.cut');
+  const labels = document.querySelectorAll('.split-labels h2');
+  const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
+  let drag = null;
+
+  // Положение ручки и граница обеих фотографий всегда совпадают.
+  function cut(x) {
+    const value = clamp(x, 0, 100);
+    mask.style.setProperty('--mid', x + '%');
+    handle.style.transform = 'translate3d(' + x + '%,0,0)';
+    range.value = Math.round(value);
+    range.setAttribute('aria-valuetext', 'До ' + range.value + '%, после ' + (100 - range.value) + '%');
+    labels[0].style.opacity = clamp(value / 18, 0, 1);
+    labels[1].style.opacity = clamp((100 - value) / 22, 0, 1);
+  }
+  function manual(value) {
+    const margin = 31 / split.clientWidth * 100;
+    cut(clamp(value, margin, 100 - margin));
+  }
+  split.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const rect = split.getBoundingClientRect();
+    const handleX = handle.getBoundingClientRect().x;
+    const offset = Math.abs(e.clientX - handleX) < 32 ? e.clientX - handleX : 0;
+    drag = { id:e.pointerId, left:rect.x + offset, width:rect.width };
+    split.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse') manual((e.clientX - drag.left) / drag.width * 100);
+  });
+  function dragTo(e) {
+    if (drag?.id === e.pointerId) manual((e.clientX - drag.left) / drag.width * 100);
+  }
+  split.addEventListener('pointermove', dragTo);
+  split.addEventListener('pointerup', dragTo);
+  split.addEventListener('lostpointercapture', () => { drag = null; });
+  range.addEventListener('input', () => manual(Number(range.value)));
+  range.addEventListener('focus', () => {
+    if (+range.value === 100 || +range.value === 0) manual(50);
+  });
+  cut(50);
+  if (!gsap || !trigger) return;
+  gsap.registerPlugin(trigger);
+  trigger.config({ignoreMobileResize:true});
+
+  const motion = gsap.matchMedia();
+  const packages = document.getElementById('packages');
+  const profile = packages.querySelector('.profile');
+  const blades = gsap.utils.toArray('.blade');
+
+  // Короткое раскрытие строк при входе и плавный отъезд камеры от машины.
+  motion.add('(prefers-reduced-motion:no-preference)', () => {
+    const intro = gsap.timeline({defaults:{ease:'power3.out'}});
+    intro.fromTo('h1 b', {yPercent:103,opacity:.2},
+        {yPercent:0, opacity:1, duration:.82, stagger:.08},0)
+      .fromTo('.eyebrow, #promise, .filmbar, .dock', {y:15,opacity:0},
+        {y:0,opacity:1,duration:.64,stagger:.07},.12);
+    gsap.to('.pitch',{yPercent:-23,opacity:.15,ease:'none',scrollTrigger:{
+      trigger:'#home',start:'top top',end:'bottom 40%',scrub:true
+    }});
+    gsap.fromTo('.film', {scale:1.04}, {scale:1,yPercent:10,ease:'none',
+      scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}});
+    return () => intro.kill();
+  });
+
+  // На коротком экране не удерживаем секцию. Каждая строка доступна с первого кадра.
+  motion.add({
+    desktop:'(min-width:960px) and (min-height:640px)',
+    tablet:'(min-width:600px) and (max-width:959px) and (min-height:930px)',
+    phone:'(max-width:599px) and (min-height:740px)',
+    reduced:'(prefers-reduced-motion:reduce)'
+  }, context => {
+    const { desktop, tablet, phone, reduced } = context.conditions;
+    if (reduced) return;
+    const pin = (desktop || tablet || phone) && packages.offsetHeight <= innerHeight + 2;
+    const tl = gsap.timeline({
+      scrollTrigger:{id:pin ? 'packages' : 'compact', trigger:packages,
+        start:pin ? 'top top' : 'top 90%', end:pin ? () => '+=' + innerHeight * .52 : 'top 10%',
+        scrub:true,pin,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2},
+      defaults:{ease:'power2.out'}
+    });
+    tl.fromTo(profile,{rotationX:15,rotationY:-11,scale:.82,xPercent:-6,opacity:.72},
+        {rotationX:0,rotationY:0,scale:1,xPercent:0,opacity:1,duration:.83},0)
+      .fromTo(blades,{xPercent:6,opacity:.72},
+        {xPercent:0,opacity:1,duration:.55,stagger:.075},0)
+      .fromTo('.profile svg',{clipPath:'inset(0 76% 0 0)'},
+        {clipPath:'inset(0 0% 0 0)',duration:.78},.05)
+      .to({},{duration:.17},.83);
+  });
+
+  // Траектория Parallax Studio привязана к ScrollTrigger без второго движка прокрутки.
+  motion.add('(prefers-reduced-motion:no-preference) and (min-height:520px)', () => {
+    const path = window.ParallaxStudio.track([[0,1],[.08,1],[.44,.5],[.82,0],[1,0]]);
+    const render = self => {
+      if (drag) return;
+      const [fraction] = path(self.progress);
+      const pastEdge = (split.clientHeight * .16246 + 30) / split.clientWidth * 100;
+      const x = fraction >= .5 ? 50 + (fraction - .5) * 2 * (50 + pastEdge) : 13 + fraction * 74;
+      cut(x);
+    };
+    trigger.create({id:'result',trigger:'#result',pin:true,start:'top top',end:() => '+=' + innerHeight * 1.15,
+      scrub:true, anticipatePin:1, onUpdate:render, onRefresh:render, refreshPriority:1});
+    return () => cut(50);
+  });
+  // Подсветка фразы по словам и подъём крупных кадров по мере прокрутки.
+  motion.add('(prefers-reduced-motion:no-preference)', () => {
+    const titles = gsap.utils.toArray('.section-top h2, #process h2, .package-intro h2');
+    const originals = titles.map(el => el.textContent);
+    titles.forEach((title,i) => {
+      const words = originals[i].split(' ').map(word => {
+        const node = document.createElement('span');
+        node.textContent = word;
+        return node;
+      });
+      title.replaceChildren(...words.flatMap((word,j) => j ? [' ',word] : [word]));
+      const pin = trigger.getById('packages');
+      const anchored = pin && title.closest('#packages');
+      const offset = () => title.getBoundingClientRect().top - packages.getBoundingClientRect().top;
+      gsap.fromTo(words,{opacity:.26},{opacity:1,stagger:.34,ease:'none',scrollTrigger:{
+        trigger:title, start:anchored ? () => pin.start + offset() - innerHeight * .97 : 'top 97%',
+        end:anchored ? () => pin.start + offset() - innerHeight * .53 : 'top 53%',scrub:true
+      }});
+    });
+    for (const selector of ['.section-top + .comparison figure', '.steps button', '.warranty article','.reviews,.final form']) {
+      const elements = gsap.utils.toArray(selector);
+      gsap.fromTo(elements,{y:32,opacity:.35},{y:0,opacity:1,ease:'power3.out',duration:.72,
+        stagger:.085,scrollTrigger:{trigger:elements[0],start:'top 94%',toggleActions:'play none none none'}});
+    }
+    return () => titles.forEach(title => title.replaceChildren(title.textContent));
+  });
+  document.fonts.ready.then(() => trigger.refresh());
+  window.addEventListener('pageshow', () => trigger.refresh());
+})();

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090A">
+  <title>MONOLITH — детейлинг и оклейка авто защитной плёнкой PPF</title>
+  <meta name="description" content="Выберите зоны оклейки защитной плёнкой, посмотрите этапы работ и рассчитайте стоимость полировки, керамики и химчистки для своего автомобиля.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="MONOLITH">
+  <meta property="og:title" content="MONOLITH — детейлинг и защита кузова">
+  <meta property="og:description" content="Сравните три пакета оклейки PPF и рассчитайте стоимость работ для своего автомобиля.">
+  <meta property="og:url" content="https://kenzo-coder-creator.github.io/monolith-detailing/">
+  <meta property="og:image" content="https://kenzo-coder-creator.github.io/monolith-detailing/assets/coupe.webp">
+  <meta property="og:image:alt" content="BMW M2 после детейлинга">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1125">
+  <link rel="canonical" href="https://kenzo-coder-creator.github.io/monolith-detailing/">
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="preload" as="font" href="./assets/fonts/onest.woff2" crossorigin>
+  <link rel="preload" as="font" href="./assets/fonts/plus-jakarta-sans.woff2" crossorigin>
+  <link rel="preload" as="image" href="./assets/arrival.webp">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/booking.css">
+  <script defer src="./js/vendor/gsap.min.js"></script>
+  <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./js/vendor/stage.js"></script>
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/site.js"></script>
+  <script defer src="./js/booking.js"></script>
+  <script defer src="./js/motion.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2.5-5h11l2.5 5M3 11l2-1h14l2 1 1 2v5H2v-5zM2 9l2 1m16 0 2-1M5 14h2m10 0h2M4 19v1m16-1v1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l1.5 5L8 10c1 2.6 3.5 5 6 6l2-2.5 5 1.5v4c0 1.1-.9 2-2 2C11 21 3 13 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-4 9-9 11-5-2-9-6-9-11V6zM8 11l3 3 5-5"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M2 11 22 3l-4 18-7-5-4 3v-5l10-7-8 8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-drag" viewBox="0 0 24 24"><path d="M2 12h20m-16-4-4 4 4 4m12-8 4 4-4 4"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M12 2v19m-6-6 6 6 6-6"/></symbol>
+  </svg>
+  <a class="skip" href="#booking">Перейти к расчёту</a>
+  <header>
+    <div class="wrap head">
+      <a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a>
+      <nav id="nav" aria-label="Главное меню">
+        <a href="#packages">Пакеты и цены</a><a href="#quality">Стандарты</a><a href="#result">До / После</a><a href="#process">Процесс</a>
+        <a href="#booking" class="mobile-link">Заявка</a>
+      </nav>
+      <a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a>
+      <div class="counter"><b>01</b><span>/</span>06</div>
+      <button class="menu" aria-label="Меню" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <!-- Заезд в бокс и предварительный расчёт -->
+    <section id="home" data-screen aria-label="Детейлинг">
+      <div class="film">
+        <video id="intro" poster="./assets/arrival.webp" autoplay muted playsinline loop disablepictureinpicture preload="auto" aria-label="BMW M2 в свете ламп студии" src="./assets/arrival.mp4"></video>
+      </div>
+      <div class="wrap hero">
+        <div class="pitch">
+          <div class="eyebrow">Детейлинг и оклейка PPF</div>
+          <h1><span><b>Защита кузова</b></span> <span><b>от сколов</b></span></h1>
+          <p id="promise">Закроем прозрачной плёнкой капот, бампер, передние крылья, фары и зеркала.</p>
+        </div>
+        <div class="filmbar">
+          <a href="#packages"><span><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></span>Смотреть пакеты</a>
+        </div>
+        <div class="dock" role="group" aria-label="Быстрый расчёт">
+          <label class="key"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><span>Класс авто</span><select name="car" aria-label="Класс авто"><option value="0">Седан / купе</option><option value="1">Кроссовер</option><option value="2">Внедорожник</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></label>
+          <label class="key"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Услуга</span><select name="service" aria-label="Услуга"><option value="front">PPF · Зоны риска</option><option value="hood">PPF · Капот</option><option value="body">PPF · Весь кузов</option><option value="polish">Полировка</option><option value="ceramic">Керамика</option><option value="salon">Химчистка салона</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></label>
+          <div class="estimate"><span>Стоимость</span><strong aria-live="polite" id="estimate-price">от 65 000 ₽</strong></div>
+          <button type="button" class="cta" id="calculate" aria-haspopup="dialog">Уточнить цену <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <!-- Три варианта покрытия -->
+    <section id="packages" data-screen>
+      <div class="wrap package-layout">
+        <div class="package-intro">
+          <h2>Где нужна защита?</h2>
+          <p><span class="by-mouse">Наведите на пакет, чтобы увидеть зоны оклейки.</span><span class="by-touch">Смахните по фото, чтобы сравнить пакеты.</span></p>
+        </div>
+        <figure class="profile" data-coverage="front" aria-live="polite">
+          <img src="./assets/studio.webp" width="1672" height="941" loading="lazy" alt="BMW в профиль. Подсвечены зоны риска.">
+          <!-- Контуры привязаны к исходному кадру, включая вырезы под окна и колёса. -->
+          <svg viewBox="0 0 1672 941" aria-hidden="true">
+            <defs>
+              <linearGradient id="tint" x1="0" x2="0.35" y1="0" y2="1">
+                <stop offset="0" stop-color="currentColor" stop-opacity=".42"/>
+                <stop offset="1" stop-color="currentColor" stop-opacity=".09"/>
+              </linearGradient>
+            </defs>
+            <g stroke="currentColor" stroke-width="2.6" fill="url(#tint)" stroke-linejoin="round">
+              <path class="zone hood" d="M194 520 Q284 453 577 435 L638 432 L615 449 Q320 467 194 520Z"/>
+              <path class="zone front" d="M194 520 Q345 463 615 449 Q578 474 580 514 Q578 591 590 664 L497 668 C501 461 205 479 232 705 L159 696 Q185 679 179 644 L164 620 L174 608 L165 591 L176 576 Q178 537 194 520Z M647 430 L671 424 Q677 384 712 389 Q729 387 725 416 L723 427 L681 433 L674 440 L654 440Z"/>
+              <path class="zone body" fill-rule="evenodd" d="M605 434 Q675 391 751 344 C842 285 1051 293 1163 331 C1266 365 1333 410 1382 417 L1451 424 L1490 421 L1501 439 L1506 511 L1536 553 L1541 626 L1533 666 L1417 686 C1435 457 1145 475 1164 694 L498 700 L497 668 L590 664 Q578 591 580 514 Q578 474 615 449 L638 432Z M642 430 Q751 336 850 326 Q916 315 1028 322 L1008 426 L731 436 L725 404 Q722 379 677 398Z M1040 322 L1016 425 L1232 420 Q1279 400 1230 377 Q1149 332 1040 322Z"/>
+            </g>
+          </svg>
+        </figure>
+        <div class="blades">
+          <button class="blade" data-package="hood" aria-haspopup="dialog">
+            <b>Капот</b><strong data-price="hood">от 15 000 ₽</strong>
+            <small>Один лист плёнки с подворотом по краям</small><span class="round"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="blade selected" data-package="front" aria-haspopup="dialog">
+            <b>Зоны риска</b><strong data-price="front">от 65 000 ₽</strong>
+            <small>Капот, бампер, передние крылья, фары и зеркала</small><span class="round"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button class="blade" data-package="body" aria-haspopup="dialog">
+            <b>Весь кузов</b><strong data-price="body">от 180 000 ₽</strong>
+            <small>Все окрашенные детали кузова и фары</small><span class="round"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <!-- Дефекты и порядок работы -->
+    <section id="quality" data-screen class="block">
+      <div class="wrap">
+        <div class="section-top">
+          <h2>Присмотритесь к краям</h2>
+          <div class="switch" role="group" aria-label="Что сравнить">
+            <button aria-pressed="true" aria-controls="ppf">Плёнка PPF</button>
+            <button aria-pressed="false" aria-controls="interior">Салон</button>
+          </div>
+        </div>
+        <div class="comparison" id="ppf">
+          <article>
+            <figure><img src="./assets/peeling.webp" width="2000" height="1125" loading="lazy" alt="Под край попала грязь"></figure>
+            <p class="caption">До работы</p><h3>Под край попала грязь</h3><p>На изгибе капота отошла старая плёнка. Под неё попадают пыль и вода.</p>
+          </article>
+          <article>
+            <figure><img src="./assets/install.webp" width="2000" height="1125" loading="lazy" alt="Мастер наносит защитную плёнку"></figure>
+            <p class="caption">Что делаем в <span data-brand>MONOLITH</span></p><h3>Прячем край плёнки</h3><p>Заводим край плёнки за деталь, если позволяет зазор. Снаружи линия среза не видна.</p>
+          </article>
+        </div>
+        <div class="comparison" id="interior" hidden>
+          <article>
+            <figure><img src="./assets/leather.webp" width="2000" height="1125" loading="lazy" alt="Грязь осталась в складках"></figure>
+            <p class="caption">До работы</p><h3>Грязь осталась в складках</h3><p>На коже виден жирный блеск. В швах сиденья и у консоли скопилась пыль.</p>
+          </article>
+          <article>
+            <figure><img src="./assets/interior.webp" width="2000" height="1125" loading="lazy" alt="Чистим салон до швов"></figure>
+            <p class="caption">Что делаем в <span data-brand>MONOLITH</span></p><h3>Чистим салон до швов</h3><p>Мягкой щёткой очищаем кожу. Из ковролина вытягиваем грязь и остатки раствора экстрактором Kärcher.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- При прокрутке открывается чистая половина кадра -->
+    <section id="result" data-screen aria-label="До и после детейлинга">
+      <div class="split">
+        <img src="./assets/before.webp" alt="Иллюстрация BMW после поездки по грязной дороге" loading="lazy" width="1672" height="941">
+        <img class="after" src="./assets/coupe.webp" alt="Чистый кузов BMW в студии" loading="lazy" width="2000" height="1125">
+        <div class="cut"><span><svg class="icon" aria-hidden="true"><use href="#i-drag"/></svg></span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Доля кадра до мойки">
+      </div>
+      <div class="wrap split-labels"><h2>До</h2><h2>После</h2></div>
+      <div class="wrap split-note"><span>Тяните линию для сравнения</span><span>Кадр «До» смоделирован</span></div>
+    </section>
+    <section id="process" data-screen class="block">
+      <div class="wrap">
+        <h2>От мойки до выдачи</h2>
+        <div class="workshop">
+          <div class="steps" role="group" aria-label="Этапы работы">
+            <button aria-controls="step0" aria-pressed="true"><span>01</span>Мойка<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button aria-controls="step3" aria-pressed="false"><span>02</span>Полировка<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button aria-controls="step1" aria-pressed="false"><span>03</span>Раскрой<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button aria-controls="step2" aria-pressed="false"><span>04</span>Оклейка PPF<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <button aria-controls="step4" aria-pressed="false"><span>05</span>Тест водой<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+          <article id="step0" class="step">
+            <img src="./assets/front.webp" alt="Вымытая BMW в боксе" loading="lazy" width="2000" height="1125">
+            <div><h3>Смываем дорожную грязь</h3><p>Очищаем кузов от битума и металлической пыли. Продуваем зазоры, чтобы из них не вытекла вода.</p></div>
+          </article>
+          <article id="step1" class="step" hidden>
+            <svg viewBox="0 0 640 320" class="pattern" role="img" aria-label="Схема раскроя плёнки на капот и зеркала"><defs><path id="hood" d="M94 30 Q255 63 416 30 L373 257 Q355 281 255 274 Q155 281 137 257Z"/><path id="mirror" d="M451 99 Q514 46 584 65 L570 124 Q517 148 451 99Z"/></defs><g stroke="currentColor" fill="none" stroke-width="2" class="cutout"><use href="#hood"/><use href="#mirror"/><use href="#mirror" transform="translate(0 318) scale(1 -1)"/><g stroke-dasharray="6 6" opacity=".55"><use href="#hood" transform="translate(-13 -8) scale(1.05)"/><path d="M21 159H620M255 4V310"/></g></g></svg>
+            <div><h3>Плоттер режет плёнку по лекалам</h3><p>Оставляем запас на подворот. Нож не касается лака.</p></div>
+          </article>
+          <article id="step2" class="step" hidden>
+            <img src="./assets/install.webp" alt="Мастер разглаживает плёнку на капоте" loading="lazy" width="2000" height="1125">
+            <div><h3>Подворачиваем края</h3><p>Выгоняем раствор ракелем от центра к краям. Там, где позволяет зазор, заводим плёнку за кромку.</p></div>
+          </article>
+          <article id="step3" class="step" hidden>
+            <img src="./assets/coupe.webp" alt="Отражение света на полированном кузове" loading="lazy" width="2000" height="1125">
+            <div><h3>Проверяем лак под лампами</h3><p>Подбираем пасту на небольшом участке. После каждого прохода проверяем отражение под разными углами.</p></div>
+          </article>
+          <article id="step4" class="step" hidden>
+            <video src="./assets/water.mp4" muted playsinline loop disablepictureinpicture preload="none" poster="./assets/beads.webp" aria-label="Тест покрытия водой"></video>
+            <div><h3>Смотрим, как уходит вода</h3><p>На керамическом покрытии вода собирается в капли. Посмотрите, как они скатываются с капота.</p></div>
+          </article>
+        </div>
+        <h3 class="warranty-title">Условия гарантии</h3>
+        <div class="warranty">
+          <article><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h4>На оклейку</h4><p>Если край отойдёт, осмотрим участок и исправим дефект монтажа.</p></article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h4>На материал</h4><p>Укажем марку плёнки и срок гарантии производителя в заказ-наряде.</p></article>
+          <article><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><h4>При выдаче</h4><p>Вместе сверим работу со сметой и покажем, как мыть кузов после оклейки.</p></article>
+        </div>
+      </div>
+    </section>
+    <!-- Подробная заявка без автоматической отправки в мессенджер -->
+    <section id="booking" data-screen class="block">
+      <div class="wrap final">
+        <div class="reviews">
+          <h2>Сколько стоит<br> детейлинг?</h2>
+          <p>Выберите класс машины и услуги. Итог обновится сразу.</p>
+          <div class="testimonials">
+            <div class="review-heading"><h3><svg class="icon" aria-hidden="true"><use href="#i-tg"/></svg> Из Telegram</h3>
+              <button type="button" class="round" data-slide="-1" aria-label="Предыдущий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button type="button" class="round" data-slide="1" aria-label="Следующий отзыв"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+            <div class="chat" aria-live="polite">
+              <blockquote>
+                <img src="./assets/pickup.webp" loading="lazy" alt="BMW на улице у бокса вечером" width="1080" height="810">
+                <p><b>Артём</b>Вчера забрал, а сегодня у дома минут пять искал, где кончается плёнка 😄 Нашёл, только когда открыл капот. Спасибо вам! <time>09:18</time></p>
+              </blockquote>
+              <blockquote hidden>
+                <img src="./assets/interior.webp" loading="lazy" alt="Салон после химчистки" width="2000" height="1125">
+                <p><b>Катя</b>Я уже забыла, что руль был матовый) И кофе между сиденьями отмыли, хотя я даже не сказала про него. Спасибо! <time>12:36</time></p>
+              </blockquote>
+              <blockquote hidden>
+                <img src="./assets/beads.webp" loading="lazy" alt="Капли дождя на капоте" width="2000" height="1125">
+                <p><b>Михаил</b>Вот так после дождя выглядит. Тронулся со светофора, и все капли с капота разом слетели 👍 <time>18:52</time></p>
+              </blockquote>
+            </div>
+            <small>Примеры сообщений для портфолио</small>
+          </div>
+        </div>
+        <form id="detailed" method="dialog" novalidate>
+          <noscript>Для расчёта включите JavaScript или позвоните в студию.</noscript>
+          <label class="key"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><span>Класс авто</span><select name="car" aria-label="Класс авто"><option value="0">Седан / купе</option><option value="1">Кроссовер</option><option value="2">Внедорожник</option></select><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></label>
+          <fieldset>
+            <legend>Услуги</legend>
+            <label class="choice"><input type="checkbox" name="service" value="front" checked>PPF · Зоны риска<span data-price="front">от 65 000 ₽</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="hood">PPF · Капот<span data-price="hood">от 15 000 ₽</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="body">PPF · Весь кузов<span data-price="body">от 180 000 ₽</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="polish">Полировка<span data-price="polish">от 20 000 ₽</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="ceramic">Керамика<span data-price="ceramic">от 10 000 ₽</span></label>
+            <label class="choice"><input type="checkbox" name="service" value="salon">Химчистка салона<span data-price="salon">от 15 000 ₽</span></label>
+          </fieldset>
+          <label class="field">О машине<textarea name="note" rows="2" placeholder="Модель, год и пожелания" maxlength="400"></textarea></label>
+          <label class="field">Телефон или Telegram<input type="text" name="contact" required maxlength="33" placeholder="+7 (___) ___-__-__ или @username" autocomplete="off" spellcheck="false"></label>
+          <div class="total">Ориентировочно <output>от 65 000 ₽</output></div>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
+        <div class="legal"><button type="button" data-open="consent">Текст согласия</button><button type="button" data-open="policy">Политика конфиденциальности</button></div>
+        <label class="trap" aria-hidden="true">Сайт<input tabindex="-1" name="company_site" autocomplete="off"></label>
+        <p class="error" role="alert"></p>
+        <button type="submit" class="cta">Проверить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <small>Демо. Сайт не отправит сообщение за вас.</small>
+        </form>
+      </div>
+      <footer class="wrap"><a href="#home" class="brand"><span class="mark"></span><span data-brand>MONOLITH</span></a><button type="button" data-open="policy">Политика конфиденциальности</button><a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a><a class="round up" href="#home" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#i-scroll"/></svg></a></footer>
+    </section>
+  </main>
+  <dialog id="quick" aria-labelledby="quick-title">
+    <button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 id="quick-title">Уточнить цену</h3>
+    <form method="dialog" novalidate>
+      <div class="total"><span></span><output></output></div>
+      <p class="summary"></p>
+      <a class="extras" href="#booking">Выбрать несколько услуг</a>
+      <label class="field">Имя<input name="client" autocomplete="given-name" placeholder="Как к вам обращаться" required maxlength="50"></label>
+      <label class="field">Телефон или Telegram<input type="text" name="contact" required maxlength="33" placeholder="+7 (___) ___-__-__ или @username" autocomplete="off" spellcheck="false"></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
+        <div class="legal"><button type="button" data-open="consent">Текст согласия</button><button type="button" data-open="policy">Политика конфиденциальности</button></div>
+        <label class="trap" aria-hidden="true">Сайт<input tabindex="-1" name="company_site" autocomplete="off"></label>
+        <p class="error" role="alert"></p>
+        <button type="submit" class="cta">Проверить заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <small>Демо. Сайт не отправит сообщение за вас.</small>
+    </form>
+  </dialog>
+  <dialog id="consent" aria-labelledby="consent-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 id="consent-title">Согласие на обработку данных</h3>
+    <p>Я разрешаю использовать введённые мной имя, контакт, параметры заказа и комментарий для подготовки расчёта в этом браузере. Могу снять отметку до расчёта и очистить поля, перезагрузив страницу.</p>
+    <p>В демоверсии студия не получает данные из формы. Перейти в Telegram и отправить сообщение можно отдельно.</p>
+  </dialog>
+  <dialog id="policy" aria-labelledby="policy-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 id="policy-title">Политика конфиденциальности</h3>
+    <p>Демонстрационная версия MONOLITH. Формы считают стоимость в браузере. Сайт не сохраняет введённые данные в базе или в локальном хранилище и не отправляет их на сервер студии.</p>
+    <p>По кнопке «Открыть Telegram» откроется чат с ботом. В ссылке нет данных заявки. Вы сами решаете, какой текст отправить.</p>
+    <p>Если решите отправить сообщение, проверьте адресата и текст. В Telegram действуют правила этого сервиса. Вопросы по данным можно задать по телефону студии.</p>
+    <a class="phone" href="tel:+79960582740"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+7 996 058-27-40</span></a>
+  </dialog>
+  <dialog id="preview" aria-labelledby="preview-title"><button type="button" class="round close" aria-label="Закрыть" data-close><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <h3 id="preview-title">Проверьте заявку</h3><p class="draft"></p>
+    <p class="status" role="status"></p>
+    <button class="copy" type="button">Скопировать заявку</button>
+    <a class="cta" target="_blank" rel="noopener noreferrer">Открыть Telegram <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </dialog>
+</body>
+</html>

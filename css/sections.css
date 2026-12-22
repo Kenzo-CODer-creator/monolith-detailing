@@ -1,0 +1,200 @@
+/* Первый экран. Лицо машины остаётся свободным для видео. */
+#home { background:var(--bg); overflow:clip }
+.hero { min-height:100svh; display:grid; grid-template-rows:auto 1fr auto; padding:calc(var(--bar) + clamp(24px,4svh,56px)) 0 clamp(18px,3.8svh,52px) }
+.film { position:absolute; inset:0; pointer-events:none; overflow:hidden }
+.film video { width:auto; height:54%; aspect-ratio:16/9; position:absolute; left:50%; top:55%; transform:translate(-50%,-55%); mask-image:linear-gradient(transparent,#000 38%,#000 82%,transparent 99%) }
+.film::after { content:""; position:absolute; inset:0; background:linear-gradient(var(--bg) 26%,transparent 47% 60%,var(--bg) 80%) }
+.eyebrow,.filmbar a,.filmbar span { display:flex; align-items:center; gap:12px }
+.eyebrow { font-size:clamp(13px,1.15vw,19px); color:var(--white); font-weight:530; margin-bottom:clamp(14px,2.4svh,28px) }
+.eyebrow::before { content:""; width:30px; height:2px; background:var(--yellow) }
+h1 { font-size:clamp(38px,12.15vw,80px); letter-spacing:-.04em; font-weight:550; line-height:1.04; display:flex; flex-direction:column; word-spacing:.05em }
+h1>span { display:block; white-space:nowrap; overflow:clip; padding:.12em .08em .14em; margin:-.12em -.08em -.14em }
+h1 b { display:block; font-weight:inherit }
+h1>span+span { color:var(--yellow) }
+.pitch p { max-width:27em; margin:clamp(16px,2svh,36px) 0 0; font-size:clamp(14px,3.95vw,19px); min-height:2.8em; line-height:1.4; color:#d0d1d2; letter-spacing:-.01em }
+.filmbar { align-self:end; margin:clamp(158px,25svh,500px) 0 10px; font-size:13px; font-weight:500; color:var(--white) }
+.filmbar a { width:fit-content; min-height:44px }
+.filmbar span { justify-content:center; width:30px; height:30px; border:1px solid #ffffff59; border-radius:50%; transition:background .3s,color .3s,transform .4s var(--ease) }
+.filmbar .icon { width:15px }
+.dock { display:grid; grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr); border-top:1px solid #ffffff4d; gap:12px 5%; padding-top:10px; align-items:center }
+.key,.estimate { min-height:58px; display:flex; flex-direction:column; justify-content:center; min-width:0; gap:4px; position:relative }
+.key { cursor:pointer; padding-bottom:24px }
+.key>span,.estimate span { font-size:12px; color:var(--gray); pointer-events:none; line-height:1.25 }
+.key .icon { position:absolute; pointer-events:none; width:16px; height:16px; top:50%; transform:translateY(-25%); right:0; transition:color .25s,transform .3s var(--ease) }
+.key .icon:first-child { display:none }
+.key select { position:absolute; inset:0; height:100%; width:100%; font-size:clamp(13px,3.8vw,18px); font-weight:540; color:var(--white); text-overflow:ellipsis; padding:19px 16px 0 0; letter-spacing:-.012em; transition:color .25s }
+.key select:focus { outline:0 }
+.key:focus-within { outline:2px solid var(--yellow); outline-offset:3px; border-radius:6px }
+.estimate strong { line-height:1.16; font-size:clamp(17px,4.7vw,23px); font-weight:630; color:var(--white); letter-spacing:-.023em; white-space:nowrap }
+.dock .cta { padding-inline:clamp(14px,4.5vw,24px); font-size:clamp(14px,3.8vw,18px); gap:4px }
+@media(min-width:600px) {
+  .key,.estimate { min-height:70px }
+  .key>span,.estimate span { font-size:14px }
+  .filmbar { margin-top:26svh; font-size:15px; margin-bottom:22px }
+  .film video { height:60% }
+  .dock { padding-top:18px }
+  .pitch p { max-width:26em }
+}
+@media(min-width:740px) and (min-aspect-ratio:6/5), (min-width:1200px), (min-width:560px) and (max-height:550px) {
+  .hero { grid-template-rows:1fr auto auto; padding-top:var(--bar); padding-bottom:clamp(24px,5svh,68px) }
+  .pitch { align-self:center; padding-top:4svh }
+  h1 { font-size:min(6.14vw,10.7svh,127px) }
+  .pitch p { max-width:min(23.4em,42vw); font-size:clamp(17px,1.47vw,27px); margin-top:clamp(22px,3.4vh,44px) }
+  .film video { top:43%; left:72%; height:auto; width:min(116%,210svh); transform:translate(-50%,-55%); mask-image:linear-gradient(90deg,transparent 6%,#000 36%) }
+  .film::after { background:linear-gradient(90deg,var(--bg) 1%,rgb(8 9 10 / .82) 23%,rgb(8 9 10 / .2) 49%,transparent 62%),linear-gradient(to bottom,rgb(8 9 10 / .5),transparent 29%,transparent 64%,var(--bg) 88%) }
+  .filmbar { margin-top:0; margin-bottom:clamp(20px,4.3vh,56px) }
+  .filmbar span { width:37px; height:37px }
+  .filmbar .icon { width:17px }
+  .dock { grid-template-columns:1fr 1.22fr .8fr 1fr; gap:5.7%; padding-top:clamp(22px,4svh,50px) }
+  .dock .cta { font-size:clamp(16px,1.32vw,23px); min-height:clamp(60px,5.25vw,90px); padding:0 clamp(20px,2vw,40px) }
+  .dock .key:after { content:""; position:absolute; right:-2.5vw; top:13%; height:74%; width:1px; background:var(--rule) }
+  .dock .key { padding-bottom:clamp(26px,2.2vw,39px) }
+  .dock .key select { font-size:clamp(18px,1.55vw,28px); padding-top:24px; padding-right:25px }
+  .dock .key>span,.estimate span { font-size:clamp(14px,1.06vw,19px) }
+  .dock .key .icon { height:22px; width:22px }
+  .estimate strong { font-size:clamp(21px,1.79vw,34px) }
+}
+@media(min-width:740px) and (max-width:959px) and (min-aspect-ratio:6/5) {
+  .dock { grid-template-columns:1fr 1.2fr .8fr 1.1fr; gap:4% }
+  .dock .key:after { right:-1.6vw }
+  .dock .key select,.dock .cta { font-size:clamp(14px,1.8vw,17px) }
+  .dock .cta { padding-inline:12px; font-size:14px; gap:4px; white-space:nowrap }
+  .dock .cta .icon { width:18px }
+  .estimate strong { font-size:18px }
+  .pitch p { font-size:16px }
+}
+@media(max-height:550px) and (min-width:560px) {
+  :root { --bar:54px }
+  .hero { padding-bottom:8px }
+  .pitch { padding-top:10px }
+  .pitch p { font-size:14px; margin-top:10px }
+  .eyebrow { margin-bottom:8px; font-size:12px }
+  .dock { padding-top:4px; gap:4% }
+  .dock .key,.estimate { min-height:56px }
+  .dock .key>span,.estimate span { font-size:11px }
+  .dock .key select,.dock .cta { font-size:14px }
+  .dock .cta { min-height:46px; padding-inline:14px }
+  .estimate strong { font-size:16px }
+  .filmbar { margin:0; font-size:12px }
+  .filmbar span { width:27px; height:27px }
+}
+@media(min-width:560px) and (max-width:739px) and (max-height:550px) {
+  :root { --gutter:20px; --bar:48px }
+  .head .phone span { display:none }
+  .eyebrow { font-size:11px; margin-bottom:5px }
+  .pitch p { font-size:12px; line-height:1.28; margin-top:7px; max-width:45vw }
+  .dock { grid-template-columns:1fr 1.24fr .87fr 1fr; gap:2% }
+  .dock .cta,.dock .key select { font-size:12px }
+  .dock .key select { padding-right:12px }
+  .dock .key:after { display:none }
+  .dock .key .icon { width:13px }
+  .dock .cta { min-height:42px; padding-inline:9px }
+  .dock .cta .icon { width:16px }
+  .estimate strong { font-size:14px }
+  .filmbar a { min-height:34px }
+  .dock .key,.estimate { min-height:44px }
+}
+@media(max-width:559px) and (max-height:740px) {
+  :root { --bar:56px }
+  .hero { padding:calc(var(--bar) + 16px) 0 10px }
+  h1 { font-size:min(12vw,6.8svh) }
+  .eyebrow { margin-bottom:10px; font-size:12px }
+  .pitch p { margin-top:10px; font-size:14px }
+  .filmbar { margin:20svh 0 5px }
+  .dock { padding-top:4px; row-gap:6px }
+  .film video { top:56%; height:49% }
+}
+@media(max-width:359px) {
+  .dock { column-gap:3% }
+  .dock .cta { padding-inline:12px; font-size:13px }
+  .dock .key select { font-size:12px }
+}
+@media(hover:hover) and (pointer:fine) {
+  .filmbar a:hover span { color:var(--bg); background:var(--yellow); transform:translateY(3px) }
+  .dock .key:hover select,.dock .key:hover .icon { color:var(--yellow) }
+  .key:hover .icon { transform:translateY(-6%) }
+}
+
+/* Пакеты. Капот, передняя часть и кузов подсвечиваются на одной машине. */
+#packages { min-height:100svh; display:grid; align-items:center; padding:calc(var(--bar) + 28px) 0 42px; overflow:clip; background:#080808 }
+.package-layout { display:grid; align-items:center; perspective:1550px }
+.package-intro { z-index:1 }
+.package-intro h2 { font-size:clamp(29px,9.25vw,74px) }
+.package-intro p { margin-top:14px; font-size:clamp(14px,1.52vw,22px); max-width:28em }
+.by-mouse { display:none }
+@media(hover:hover) and (pointer:fine) {
+  .by-touch { display:none }
+  .by-mouse { display:inline }
+}
+.profile img,.profile svg { pointer-events:none }
+.profile { touch-action:pan-y pinch-zoom; user-select:none; margin:0 calc(-1.35 * var(--gutter)); position:relative; mask-image:radial-gradient(ellipse 66% 56%,#000 67%,transparent 93%); transform-origin:center 67% }
+.profile svg { position:absolute; inset:0; width:100%; height:100%; color:var(--yellow) }
+.zone { opacity:0; transition:opacity .32s ease }
+.profile[data-coverage] .hood,.profile[data-coverage=front] .front,.profile[data-coverage=body] .zone { opacity:1 }
+.blades { min-width:0; border-top:1px solid var(--rule) }
+.blade { padding:clamp(17px,2.4svh,32px) 0; width:100%; display:grid; grid-template-columns:1fr auto auto; text-align:left; align-items:center; gap:5px 12px; position:relative; border-bottom:1px solid var(--rule); color:var(--white) }
+.blade::after { position:absolute; content:""; inset:auto 0 -1px; height:1px; background:var(--yellow); transform-origin:left; transform:scaleX(0); transition:transform .55s var(--ease) }
+.blade b { font-size:clamp(20px,5.6vw,32px); font-weight:550; letter-spacing:-.029em; line-height:1.2 }
+.blade strong { font-size:clamp(14px,3.8vw,20px); font-weight:560; letter-spacing:-.012em; white-space:nowrap }
+.blade small { grid-column:1/3; line-height:1.36; font-size:clamp(13px,3.35vw,16px); color:var(--gray); max-width:31em }
+.blade .round { grid-area:1/3/3/4; width:clamp(34px,8.5vw,46px); height:auto; aspect-ratio:1 }
+.blade .icon { width:20px; transform:rotate(-40deg); transition:transform .36s var(--ease) }
+.blade.selected { color:var(--yellow) }
+.blade.selected::after { transform:scaleX(1) }
+.blade.selected .round { background:var(--yellow); border-color:var(--yellow); color:var(--bg); transform:scale(1.09) }
+.blade.selected .icon { transform:rotate(0) }
+@media(min-width:600px) and (max-width:959px) {
+  .profile { width:min(100vw,65svh); justify-self:center }
+  .package-intro h2 { font-size:clamp(44px,7vw,65px) }
+  .blade { padding:20px 0 }
+}
+@media(min-width:960px) {
+  .package-layout { grid-template-columns:1.21fr 1fr; gap:0 6vw }
+  .package-intro { align-self:end }
+  .package-intro h2 { font-size:min(4.66vw,87px) }
+  .profile { margin:-1vw -4vw -2vw calc(-1.15 * var(--gutter)) }
+  .blades { grid-area:1/2/3/3 }
+  .blade { padding:clamp(28px,4.6svh,72px) 0; gap:11px 1.4vw }
+  .blade b { font-size:clamp(26px,2.55vw,47px) }
+  .blade strong { font-size:clamp(16px,1.35vw,26px) }
+  .blade small { font-size:clamp(14px,1.1vw,20px) }
+  .blade .round { width:clamp(40px,3.55vw,62px) }
+  .blade .icon { width:24px; height:24px }
+}
+
+/* Два крупных кадра с пояснениями */
+#quality { min-height:100svh; display:grid; align-items:center; background:var(--silver); color:var(--ash); border:0 }
+#quality :is(h2,h3) { color:var(--ink) }
+#quality h2 { max-width:14em }
+.section-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px; margin-bottom:clamp(26px,5vh,60px) }
+.switch { display:flex; padding:4px; background:#dedfdb; border-radius:60px; flex:none }
+.switch button { min-height:44px; font-weight:550; padding-inline:22px; border-radius:60px; font-size:15px; color:var(--ink) }
+.switch button:focus-visible { outline-color:var(--ink) }
+.switch [aria-pressed=true] { background:var(--ink); color:var(--white) }
+.comparison { display:grid; gap:36px 2vw }
+.comparison figure { position:relative; border-radius:var(--radius); overflow:hidden; background:#d8d9d4 }
+.comparison img { aspect-ratio:16/10; transition:scale .7s var(--ease) }
+.caption { margin:20px 0 10px; font-size:14px }
+.comparison h3+p,.step p { margin-top:10px; max-width:52ch; font-size:clamp(15px,1.2vw,20px) }
+@media(min-width:720px) { .comparison { grid-template-columns:1fr 1fr } }
+@media(min-width:1060px) { #quality h2 { font-size:min(4.94vw,92px) } }
+@media(hover:hover) and (pointer:fine) {
+  .switch [aria-pressed=false]:hover { background:var(--yellow) }
+  .comparison figure:hover img { scale:1.055 }
+}
+/* Наклон задаётся из высоты кадра, поэтому линия совпадает с маской. */
+#result { height:100svh; overflow:clip; --mid:50%; --skew:16.246svh }
+.split,.split img,#result::after,.split input { position:absolute; inset:0; width:100%; height:100% }
+.split { touch-action:pan-y; cursor:ew-resize; user-select:none }
+.split img { pointer-events:none }
+.after { clip-path:polygon(calc(var(--mid) + var(--skew)) 0,100% 0,100% 100%,calc(var(--mid) - var(--skew)) 100%) }
+.cut { position:absolute; top:50%; left:0; width:100%; transform:translate3d(50%,0,0); z-index:2; pointer-events:none }
+.cut::before { content:""; position:absolute; background:var(--yellow); width:2px; height:110svh; transform:translate(-50%,-50%) rotate(18deg); mask-image:linear-gradient(transparent 16%,#000 29% 78%,transparent 94%) }
+.cut span { display:grid; place-items:center; position:absolute; width:54px; aspect-ratio:1; transform:translate(-50%,-50%); background:var(--yellow); color:var(--bg); border-radius:50% }
+.split input { opacity:0; margin:0; pointer-events:none }
+.split:focus-within .cut span { outline:3px solid var(--white); outline-offset:5px }
+#result::after { content:""; background:linear-gradient(#07080ae6,transparent 38%,transparent 72%,#07080ae6); pointer-events:none }
+.split-labels,.split-note { display:flex; justify-content:space-between; position:absolute; inset:calc(var(--bar) + 32px) 0 auto; z-index:1; pointer-events:none }
+.split-labels h2 { font-size:clamp(42px,6vw,112px) }
+.split-note { inset:auto 0 32px; font-size:clamp(12px,1.2vw,18px); gap:34px; color:var(--white) }
+.split-note :last-child { text-align:right }

@@ -1,0 +1,141 @@
+/* Этапы работ */
+.workshop { display:grid; gap:30px; margin:clamp(28px,6svh,70px) 0 }
+.steps { display:flex; flex-direction:column; border-top:1px solid var(--rule) }
+.steps button { display:flex; align-items:center; gap:clamp(18px,2vw,40px); min-height:58px; flex:1; text-align:left; font-size:clamp(21px,2.4vw,48px); letter-spacing:-.028em; font-weight:520; border-bottom:1px solid var(--rule); color:var(--text); transition:color .25s, padding .42s var(--ease) }
+.steps button span { font-size:clamp(13px,1.08vw,18px); font-weight:500; letter-spacing:0 }
+.steps button .icon { margin-left:auto; transition:transform .4s var(--ease); transform:rotate(45deg) }
+.steps button[aria-pressed=true] { color:var(--yellow) }
+.steps button[aria-pressed=true] .icon { transform:rotate(0) }
+.step { position:relative }
+.step img,.step video,.pattern { width:100%; aspect-ratio:16/10; display:block; object-fit:cover; border-radius:var(--radius) }
+.pattern { background:var(--surface); color:var(--yellow); padding:4% }
+/* Лекала появляются так, словно плоттер проходит по контуру. */
+@media(prefers-reduced-motion:no-preference) {
+  .cutout>use { stroke-dasharray:1250; animation:trace 1.35s var(--ease) both }
+  .cutout>use+use { animation-delay:.13s }
+}
+@keyframes trace { from { stroke-dashoffset:1250 } to { stroke-dashoffset:0 } }
+@media(max-width:599px) {
+  #process h2 { font-size:8.8vw }
+  .workshop { margin:26px 0; gap:24px }
+  .steps button { min-height:54px }
+}
+.step div { margin-top:23px }
+.warranty-title { font-size:clamp(25px,2.55vw,48px); margin:clamp(50px,9vh,110px) 0 24px }
+.warranty { display:grid; gap:24px 4vw }
+.warranty article { border-top:1px solid var(--rule); padding-top:20px }
+.warranty .icon { color:var(--yellow); float:left; margin:5px 12px 0 0 }
+.warranty p { margin-top:10px; max-width:42ch }
+@media(min-width:800px) {
+  .workshop { grid-template-columns:.73fr 1.27fr; gap:7vw }
+  .steps { height:min(34vw,650px) }
+  .warranty { grid-template-columns:repeat(3,1fr) }
+}
+@media(hover:hover) and (pointer:fine) {
+  .steps button:hover { color:var(--yellow); padding-left:12px }
+}
+
+/* Светлая зона расчёта */
+#booking,dialog { color-scheme:light; color:var(--ink); background:var(--silver); --white:var(--ink); --gray:var(--ash); --rule:var(--line) }
+#booking { padding-bottom:0 }
+.final { display:grid; gap:32px; align-items:start }
+.reviews { display:contents }
+.reviews>p { font-size:clamp(16px,1.4vw,24px); max-width:25em; color:var(--ash); margin-top:-18px }
+.testimonials { order:3; max-width:500px; width:100%; justify-self:center; margin-top:24px }
+.review-heading { display:flex; align-items:center; gap:8px; margin-bottom:18px }
+.review-heading h3 { margin-right:auto; display:flex; gap:10px; align-items:center; font-size:clamp(21px,1.55vw,32px) }
+.review-heading h3 .icon { color:#188ac2; stroke-width:2 }
+.review-heading button:first-of-type .icon { transform:rotate(180deg) }
+.chat { border-radius:22px; background:url("../assets/chat.svg"),radial-gradient(ellipse at top left,#d4e4ee,transparent 71%),linear-gradient(120deg,#bdd2dd,#baccc8); padding:20px; overflow:hidden }
+blockquote { border-radius:18px 18px 18px 5px; background:white; width:95%; padding:3px; position:relative; box-shadow:0 1px 2px #15172224 }
+blockquote:before { content:""; position:absolute; bottom:0; left:-6px; border-bottom:12px solid white; border-left:10px solid transparent }
+blockquote img { aspect-ratio:1.55; border-radius:15px 15px 5px 5px }
+blockquote p { color:#17191c; padding:9px 10px 7px; font:400 16px/1.3 "Segoe UI",sans-serif; letter-spacing:0 }
+blockquote b { display:block; color:#1375ab; font-size:15px; margin-bottom:3px }
+blockquote time { float:right; color:#6d767e; font-size:12px; margin:5px 0 0 10px }
+.testimonials small,form>small { display:block; font-size:13px; margin-top:10px; color:var(--ash); text-align:center }
+#detailed { min-width:0 }
+#detailed .key,.field :is(input,textarea) { border-radius:14px; background:white; border:1px solid transparent; width:100%; transition:border-color .2s, background-color .2s }
+#detailed .key { padding:0 18px 24px; min-height:70px }
+#detailed .key select { padding-left:18px; padding-right:42px; font-size:17px }
+#detailed .key .icon { right:18px }
+#detailed option { background:white }
+#detailed .key:focus-within { outline-color:var(--ink) }
+fieldset { margin:24px 0; min-inline-size:0 }
+legend { padding:0; font-weight:620; font-size:19px; margin-bottom:8px }
+.choice,.consent { display:flex; align-items:center; gap:10px; cursor:pointer }
+.choice { font-size:clamp(14px,1.18vw,21px); min-height:46px; border-bottom:1px solid var(--line); letter-spacing:-.006em; transition:background .22s,padding .3s var(--ease) }
+.choice span { margin-left:auto; white-space:nowrap; font-size:.94em }
+.choice:has(:checked) { font-weight:650 }
+input[type=checkbox] { margin:0; appearance:none; border:1px solid #96989c; border-radius:6px; width:20px; height:20px; flex:none; position:relative; transition:background .2s }
+input[type=checkbox]:checked { background:var(--ink); border-color:var(--ink) }
+input[type=checkbox]:checked:before { content:""; position:absolute; inset:3px 6px 5px; border:solid white; border-width:0 2px 2px 0; transform:rotate(45deg) }
+.field { display:block; font-size:14px; font-weight:570; margin-top:16px }
+.field :is(input,textarea) { display:block; font-weight:450; padding:13px 15px; line-height:1.4; margin-top:6px; font-size:16px; resize:vertical; outline:none }
+.field :is(input,textarea):focus { border-color:var(--ink) }
+.field :is(input,textarea)::placeholder { color:#68696c }
+.total { display:flex; flex-wrap:wrap; gap:4px 10px; justify-content:space-between; align-items:center; padding:22px 0 20px; font-size:clamp(16px,1.25vw,23px); letter-spacing:-.016em; font-weight:500 }
+.total output { color:var(--ink); white-space:nowrap; font-size:clamp(24px,2.25vw,40px); font-weight:620; line-height:1.15; letter-spacing:-.055em }
+.consent { font-size:13px; color:#424346; min-height:32px; line-height:1.35 }
+.legal { display:flex; flex-wrap:wrap; padding-left:30px; gap:0 16px; margin:0 0 15px }
+.legal button,.copy,.extras,footer button { font-size:13px; min-height:32px; text-decoration:underline; text-decoration-color:#929396; text-underline-offset:3px }
+.extras,.copy { font-size:15px; font-weight:550; margin-top:8px; display:inline-flex; align-items:center }
+.copy { margin-bottom:14px }
+.error { color:#a51d10; font-size:14px }
+.error:not(:empty) { margin:8px 0 16px }
+[aria-invalid=true] { border-color:#a51d10 !important }
+#booking :focus-visible,dialog :focus-visible { outline-color:var(--ink) }
+#booking .cta,dialog .cta { background:var(--bg); color:white; width:100%; min-height:60px }
+#booking .cta::before,dialog .cta::before { background:var(--yellow) }
+.cta:disabled { opacity:.58; cursor:progress }
+footer { margin-top:clamp(46px,8vh,92px); padding:26px 0; gap:18px 32px; border-top:1px solid var(--rule); flex-wrap:wrap; justify-content:space-between }
+footer .mark { background:var(--ink) }
+footer .phone .icon,.up { color:var(--ink) }
+.up .icon { transform:rotate(180deg) }
+footer button { order:4 }
+@media(min-width:910px) {
+  .final { grid-template-columns:.92fr 1fr; gap:9vw }
+  .reviews { display:block }
+  .reviews h2 { font-size:min(5.15vw,94px) }
+  .reviews>p { margin-top:22px }
+  .testimonials { margin-top:52px; max-width:460px; justify-self:start }
+  footer button { order:0 }
+  .choice { min-height:50px }
+}
+@media(max-width:359px) {
+  .choice { font-size:13px; gap:7px }
+  .field input { padding-inline:10px; font-size:15px }
+  .chat { padding:12px }
+}
+@media(hover:hover) and (pointer:fine) {
+  .choice:hover { padding-inline:8px; background:#fff }
+  .field :is(input,textarea):hover,#detailed .key:hover { border-color:var(--ash) }
+  #booking .cta:hover,dialog .cta:hover { color:var(--bg) }
+  :is(.legal button,.copy,.extras,footer button,footer .phone):hover { color:var(--ink); text-decoration-color:var(--ink); background:var(--yellow) }
+}
+
+/* Диалог помещается и на экране с открытой клавиатурой */
+html:has(dialog[open]) { overflow:hidden }
+dialog { width:min(520px,calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 28px); overscroll-behavior:contain; border:0; padding:clamp(21px,4vw,36px); border-radius:26px; letter-spacing:-.015em }
+dialog::backdrop { background:#050609b0; backdrop-filter:blur(8px) }
+dialog[open] { animation:open .35s var(--ease) }
+@keyframes open { from { opacity:0; transform:translateY(16px) scale(.98) } }
+.close { position:absolute; top:14px; right:14px; background:#dededa; border-color:transparent }
+dialog h3 { font-size:clamp(24px,2.45vw,36px); padding-right:40px; margin-bottom:18px; overflow-wrap:anywhere }
+dialog p:not(.error) { margin:12px 0; color:var(--ash); line-height:1.45 }
+dialog .total { border-top:1px solid var(--line); padding:18px 0 0; font-size:18px }
+dialog .total output { font-size:26px }
+dialog .summary,dialog .status { font-size:15px }
+dialog .summary:not(.error) { margin-bottom:2px }
+dialog .consent { margin-top:15px }
+dialog .draft:not(.error) { white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ink); background:white; padding:18px; border-radius:15px }
+dialog .phone .icon { color:var(--ink) }
+@media(max-width:450px) {
+  dialog h3 { margin-top:2px }
+  dialog .total { font-size:16px }
+  dialog .total output { font-size:21px }
+  dialog .field { margin-top:12px }
+  dialog .field input { padding:12px }
+  .legal { gap:0 12px }
+  .legal button { font-size:12px }
+}

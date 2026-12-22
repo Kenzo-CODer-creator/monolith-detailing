@@ -1,0 +1,154 @@
+(() => {
+  'use strict';
+  const $ = selector => document.querySelector(selector);
+  const all = selector => document.querySelectorAll(selector);
+  const config = window.SITE_CONFIG;
+  const header = $('header');
+  const menu = $('.menu');
+  const screens = [...all('[data-screen]')];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  all('[data-brand]').forEach(node => node.textContent = config.brand);
+  all('.phone').forEach(node => {
+    node.href = 'tel:+' + config.phone.replace(/\D/g, '');
+    node.querySelector('span').textContent = config.phone;
+    node.setAttribute('aria-label', 'Позвонить ' + config.phone);
+  });
+  const logo = new URL(config.logo, document.baseURI);
+  if (logo.origin === location.origin) {
+    document.documentElement.style.setProperty('--logo', 'url("' + logo.href + '")');
+  }
+
+  function toggleMenu(open) {
+    header.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.querySelector('use').setAttribute('href', open ? '#i-x' : '#i-menu');
+  }
+  menu.addEventListener('click', event => {
+    toggleMenu(!header.classList.contains('open'));
+    if (!event.detail && header.classList.contains('open')) $('nav a').focus();
+  });
+  document.addEventListener('click', e => {
+    if (header.classList.contains('open') && !menu.contains(e.target)) toggleMenu(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      toggleMenu(false);
+      menu.focus();
+    }
+  });
+  header.addEventListener('focusout', e => {
+    if (!header.contains(e.relatedTarget)) toggleMenu(false);
+  });
+  matchMedia('(min-width:1050px)').addEventListener('change', () => toggleMenu(false));
+
+  // Прямые ссылки ведут сразу к рабочему состоянию закреплённой сцены.
+  function go(id, smooth) {
+    const target = document.getElementById(id);
+    if (!screens.includes(target)) return;
+    const scene = window.ScrollTrigger?.getById(id);
+    let top = target.getBoundingClientRect().top + scrollY;
+    if (scene) top = scene.start + (scene.end - scene.start) * (id === 'result' ? .44 : .91);
+    window.scrollTo({ top, behavior: smooth && !reduced.matches ? 'smooth' : 'instant' });
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  }
+  all('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    link.closest('dialog')?.close();
+    toggleMenu(false);
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    go(link.hash.slice(1), e.detail !== 0);
+  }));
+  window.addEventListener('popstate', () => go(location.hash.slice(1) || 'home', false));
+  window.addEventListener('load', () => {
+    if (location.hash) requestAnimationFrame(() => go(location.hash.slice(1), false));
+  });
+
+  let active;
+  function locationBar() {
+    const screen = screens.findLast(item => item.getBoundingClientRect().top <= innerHeight * .42);
+    header.classList.toggle('scrolled', scrollY > 50);
+    if (!screen || active === screen) return;
+    active = screen;
+    $('.counter b').textContent = String(screens.indexOf(screen) + 1).padStart(2, '0');
+    all('nav a').forEach(link => {
+      if (link.hash === '#' + screen.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', locationBar, {passive:true});
+  window.addEventListener('resize', locationBar);
+  locationBar();
+
+  // Вкладки оставляют весь текст в HTML.
+  for (const group of all('.switch, .steps')) {
+    group.addEventListener('click', e => {
+      const current = e.target.closest('button');
+      if (!current || current.getAttribute('aria-pressed') === 'true') return;
+      if (group.matches('.switch')) {
+        const words = current.getAttribute('aria-controls') === 'ppf'
+          ? ['Присмотритесь','к','краям'] : ['Загляните','в','швы'];
+        const heading = $('.section-top h2');
+        if (!heading.children.length) heading.textContent = words.join(' ');
+        else [...heading.children].forEach((word,i) => word.textContent = words[i]);
+        if (!reduced.matches) window.gsap?.fromTo(heading,{opacity:.4, y:6},{opacity:1,y:0,duration:.32,overwrite:true});
+      }
+      for (const button of group.querySelectorAll('button')) {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        button.setAttribute('aria-pressed', String(current === button));
+        panel.hidden = current !== button;
+        if (panel.hidden) panel.querySelector('video')?.pause();
+        else {
+          panel.querySelector('video')?.play().catch(() => {});
+          if (!reduced.matches) {
+            window.gsap?.fromTo([...panel.children], {opacity:.25, y:14},
+              {opacity:1, y:0, duration:.46, stagger:.055, ease:'power3.out', overwrite:true});
+          }
+        }
+      }
+      window.ScrollTrigger?.refresh();
+    });
+  }
+  all('[data-open]').forEach(button => button.addEventListener('click', () =>
+    document.getElementById(button.dataset.open).showModal()));
+  all('dialog').forEach(dialog => {
+    dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => {
+      if (e.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+  });
+
+  // Беззвучный фон. Если браузер ограничил автозапуск, пробуем после жеста и возврата.
+  const film = $('#intro');
+  function resume() {
+    if (!document.hidden && film.paused) film.play().catch(() => {});
+  }
+  film.muted = true;
+  resume();
+  document.addEventListener('visibilitychange', resume);
+  window.addEventListener('pageshow', resume);
+  document.addEventListener('pointerdown', resume, {passive:true});
+  document.addEventListener('keydown', resume);
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) resume();
+  }).observe(film);
+  new IntersectionObserver(([entry]) => {
+    const test = $('#step4 video');
+    if (entry.isIntersecting && !test.closest('article').hidden) test.play().catch(() => {});
+    else test.pause();
+  }).observe($('#step4'));
+
+  // Листаем сообщения без автосмены, чтобы их успевали прочитать.
+  const messages = [...all('.chat blockquote')];
+  let index = 0;
+  all('[data-slide]').forEach(button => button.addEventListener('click', () => {
+    index = (index + Number(button.dataset.slide) + messages.length) % messages.length;
+    messages.forEach((el,i) => el.hidden = i !== index);
+    if (!reduced.matches) window.gsap?.fromTo(messages[index],
+      {opacity:.15,x:18*Number(button.dataset.slide)}, {opacity:1,x:0,duration:.36,ease:'power3.out',overwrite:true});
+  }));
+})();

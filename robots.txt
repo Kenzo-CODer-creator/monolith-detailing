@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /monolith-detailing/
+Sitemap: https://kenzo-coder-creator.github.io/monolith-detailing/sitemap.xml
